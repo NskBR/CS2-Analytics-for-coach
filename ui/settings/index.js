@@ -15,6 +15,7 @@
  const native=window.__TAURI__?.core;
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  let version='',installed=false,report=null,history=[],checking=false,installing=false,checked=false,updateStatus='',displayedHistory=null;
+ let bundledHistory=[],currentNotesOpen=false;
  function notifyUpdates(){
   const panel=document.getElementById('tactix-updates');
   if(panel){
@@ -26,7 +27,8 @@
    if(current&&current.outerHTML!==fresh.firstElementChild.outerHTML){
     const active=document.activeElement;
     const focused=active?.hasAttribute('data-update-check')?'[data-update-check]':
-     active?.hasAttribute('data-update-install')?'[data-update-install]':null;
+     active?.hasAttribute('data-update-install')?'[data-update-install]':
+     active?.hasAttribute('data-current-notes')?'[data-current-notes]':null;
     current.replaceWith(fresh.firstElementChild);
     if(focused)panel.querySelector(focused)?.focus({preventScroll:true});
    }else fresh.firstElementChild.remove();
@@ -59,16 +61,21 @@
   catch(error){updateStatus=String(error);installing=false;notifyUpdates()}
  }
  function updateMarkup(){
-  return '<div class="update-current"><div class="update-heading"><div><h2>Versão '+esc(version||'—')+'</h2><p>Consulta a cada 10 segundos. O download começa ao clicar em Atualizar.</p></div>'+
+  const release=history.find(entry=>entry.version===version)||bundledHistory.find(entry=>entry.version===version);
+  const notesList=entry=>'<ul>'+entry.notes.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul>';
+  return '<div class="update-current"><div class="update-heading"><div><h2>Versão '+esc(version||'—')+'</h2><p>Consulta a cada 10 segundos. O download começa ao clicar em Atualizar.</p>'+
+   (release?'<button class="work-action update-notes-button" type="button" data-current-notes aria-controls="tactix-current-notes" aria-expanded="'+currentNotesOpen+'">Notas desta versão</button>':'')+'</div>'+
    '<div class="update-actions"><button class="work-action" type="button" data-update-check '+(!native||checking||installing?'disabled':'')+'>Verificar atualização</button>'+
    (installed&&report?.available?'<button type="button" class="work-action" data-update-install '+(checking||installing?'disabled':'')+'>Atualizar</button>':'')+'</div></div>'+
+   (release?'<div id="tactix-current-notes" '+(currentNotesOpen?'':'hidden')+'>'+notesList(release)+'</div>':'')+
    '<p class="update-status" role="status">'+esc(updateStatus||(!native?'Consulta disponível no aplicativo desktop.':checked?'':'Aguardando consulta.'))+'</p></div>'+
    '<section class="update-history"><h3>Histórico de atualizações</h3>'+history.map(entry=>
     '<details data-version="'+esc(entry.version)+'"><summary><strong>Versão '+esc(entry.version)+'</strong><time datetime="'+esc(entry.date)+'">'+esc(entry.date.split('-').reverse().join('/'))+'</time></summary>'+
-    '<ul>'+entry.notes.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul></details>').join('')+'</section>';
+    notesList(entry)+'</details>').join('')+'</section>';
  }
 
  fetch('settings/release-history.json').then(response=>response.ok?response.json():[]).then(entries=>{
+  bundledHistory=entries;
   if(!history.length)history=entries;
   if(!version)version=entries[0]?.version||'';
   notifyUpdates();
@@ -84,6 +91,7 @@
   setInterval(checkUpdates,10000);
  }
  document.addEventListener('click',event=>{
+  if(event.target.closest('[data-current-notes]')){currentNotesOpen=!currentNotesOpen;notifyUpdates()}
   if(event.target.closest('[data-update-check]'))void checkUpdates(true);
   if(event.target.closest('[data-update-install]'))void installUpdate();
  });
