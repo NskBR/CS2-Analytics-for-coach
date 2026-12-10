@@ -1,0 +1,1 @@
+{"name":"tactix","private":true,"dependencies":{"@laihoe/demoparser2":"^0.42.3"},"devDependencies":{"@oven/bun-windows-x64":"1.4.5","@tauri-apps/cli":"2.11.4"},"scripts":{"release:windows":"node release.mjs"}}

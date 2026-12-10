@@ -1,0 +1,11 @@
+/target/
+/node_modules/
+/.release-runtime/
+/release/
+/gen/
+/.env
+/.env.*
+*.dem
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

@@ -1,0 +1,21 @@
+[package]
+name = "cs2-analytics"
+version = "1.0.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "=2.7.4", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.5", features = [] }
+reqwest = { version = "=0.13.4", default-features = false, features = ["native-tls"] }
+serde_json = "1"
+percent-encoding = "2"
+tokio = { version = "1", features = ["macros"] }
+axum = "0.8"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }
+drag = "=2.1.1"
+semver = "1"
+sha2 = "0.10"

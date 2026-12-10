@@ -1,0 +1,1305 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tactix</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M9 12 H55 V22 H37 V52 H27 V22 H9 Z' fill='%23e5e7eb'/%3E%3Cpath d='M43 30 H53 L44 41 L53 52 H43 L34 41 Z' fill='%238b9099'/%3E%3C/svg%3E"><style>
+*{box-sizing:border-box}body{margin:0;background:#121315;color:#eef3fa;font:14px system-ui; color-scheme:dark}button,select,input{font:inherit;color:inherit;background:#252628;border:1px solid #3c3d3f;border-radius:6px;padding:8px;max-width:100%}button{cursor:pointer}button:hover{background:#3d3e40}header{background:#1c1d1f;border-bottom:1px solid #3c3d3f;height:58px;display:flex;align-items:center;gap:12px;padding:0 18px}header strong{font-size:18px}header select{margin-left:auto}small{color:#a7b4c4}.shell{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 58px)}nav{background:#18191b;padding:14px;display:flex;flex-direction:column;gap:4px}nav button{text-align:left;background:transparent;border-color:transparent;color:#c5cfdb}.active{background:#3a3b3d!important;color:white!important}nav footer{margin-top:auto;padding:12px;border:1px solid #3c3d3f;border-radius:8px}main{padding:14px 18px;min-width:0}h1{margin:0 0 6px;font-size:23px}h2{font-size:15px;margin:0 0 12px}.toolbar,.tabs,.filters,.legend{display:flex;gap:6px;flex-wrap:wrap}.toolbar{justify-content:space-between;border-bottom:1px solid #3c3d3f;padding-bottom:8px;margin-bottom:14px}.tabs button{border:0;background:transparent}.tabs .active{background:transparent!important;border-bottom:2px solid #ff646f}.primary{background:#5f6062}.overview{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:14px}.center,.rail{display:grid;gap:14px;align-content:start;min-width:0}.panel{background:#1d1e20;border:1px solid #353638;border-radius:9px;padding:13px;min-width:0}.kpis,.maps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.maps{grid-template-columns:repeat(6,minmax(0,1fr))}.maps button{text-align:left}.maps b{display:block;color:#96c4ff;margin:5px 0}.kpis strong{display:block;font-size:25px;margin-top:5px}.split{display:grid;grid-template-columns:2fr minmax(0,1fr);gap:14px}.bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:8px;text-align:left;border-bottom:1px solid #353638}th{background:#2a2b2d;color:#bbc9d9;font-size:12px}.link{padding:0;border:0;background:transparent;color:#d4e8ff}.good{color:#52d584}.bad{color:#ff646f}.chart{width:100%;display:block}.chart text{fill:#bcc8d7;font:11px system-ui}.rounds{display:flex;align-items:center;justify-content:center;gap:15px;min-height:145px}.donut{width:111px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#52d584 var(--won),#ff646f 0)}.donut div{background:#1d1e20;width:81%;height:81%;border-radius:50%;display:grid;place-content:center;text-align:center}.donut b{font-size:23px}.item{padding:10px 0;border-bottom:1px solid #3c3d3f}.item small{display:block;margin-top:3px}.task{display:block;margin:11px 0}.bar{display:grid;grid-template-columns:101px 1fr 50px;align-items:center;gap:8px;margin:10px 0}.track{background:#2e2f31;border-radius:4px;overflow:hidden;height:12px}.track b{height:100%;display:block;background:#909193}.empty{display:grid;place-content:center;min-height:135px;color:#aebccc;text-align:center}dialog{width:min(750px,96vw);max-height:88vh;background:#1d1e20;border:1px solid #58595b;border-radius:10px;padding:18px}dialog::backdrop{background:#090a0ccd}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.fields label{display:grid;gap:4px}.entry input{width:80px}.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}#status{color:#8fe8ad}#status:empty{display:none}#error{color:#ff9ca4}.spark{width:68px;height:21px;float:right}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.head h2{margin:0}@media(max-width:1340px){.overview{grid-template-columns:1fr}.rail{grid-template-columns:1fr 1fr}.shell{grid-template-columns:170px minmax(0,1fr)}}@media(max-width:850px){.shell{grid-template-columns:48px minmax(0,1fr)}nav{padding:6px}nav button{white-space:nowrap;overflow:hidden}nav span{display:inline-block;width:28px}nav footer{display:none}.split,.bottom,.rail{grid-template-columns:1fr}.maps{grid-template-columns:repeat(3,1fr)}}@media(max-width:550px){main{padding:10px}.kpis,.fields{grid-template-columns:repeat(2,1fr)}header small{display:none}}
+
+.ui-icon{width:19px;height:19px;vertical-align:-4px;color:#acbdd3;transform-origin:center}
+nav button span{display:inline-block;width:25px}.active .ui-icon,.primary .ui-icon{color:#d6e9ff}
+#brandIcon .ui-icon{width:24px;height:24px;color:#bbbcbe}
+@media(prefers-reduced-motion:no-preference){
+button:is(:hover,:focus-visible) .ui-icon{animation:icon-lift .32s ease-out}
+button:is(:hover,:focus-visible) .icon-bell{animation:icon-ring .48s ease-out}
+button:is(:hover,:focus-visible) .icon-settings{animation:icon-turn .42s ease-out}
+button:is(:hover,:focus-visible) .icon-upload{animation:icon-upload .37s ease-out}
+@keyframes icon-lift{45%{transform:translateY(-2px) scale(1.12)}}
+@keyframes icon-ring{25%,70%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes icon-turn{55%{transform:rotate(32deg) scale(1.1)}}
+@keyframes icon-upload{45%{transform:translateY(-4px)}}
+}
+:root{--frame:#17181a;--surface:#1f2022;--inset:#1a1b1d;--edge:#393a3c;--subtle:#a7b6c9;--accent:#bbbcbe;--sidebar:208px;--chrome:46px;--toolbar:61px;font-family:"Segoe UI",system-ui,sans-serif;font-size:15px}
+body{height:100vh;height:100dvh;overflow:hidden;background:#161719;font:15px/1.4 "Segoe UI",system-ui,sans-serif}.titlebar{height:var(--chrome);display:flex;align-items:stretch;background:#18191b;border-bottom:1px solid var(--edge);user-select:none}.drag-area{flex:1;display:flex;align-items:center;padding:0 19px;gap:11px;color:#eaf2fc;font-weight:650}.drag-area .ui-icon{pointer-events:none;color:#bbbcbe;width:23px;height:23px}.window-actions{display:flex}.window-actions button{width:47px;height:100%;display:grid;place-items:center;border:0;border-radius:0;padding:0;background:transparent;color:#bccbdf}.window-actions svg{width:13px;height:13px}.window-actions button:hover{background:#393a3c;color:white}.window-actions .close-window:hover{background:#ae263a}
+header{height:var(--toolbar);padding:0 19px;background:#1f2022;border-color:var(--edge);gap:10px}header select{margin-left:0;max-width:270px}.workspace{font-weight:600;color:#a7b8cb;margin-right:auto}.shell{height:calc(100dvh - var(--chrome) - var(--toolbar));min-height:0;grid-template-columns:var(--sidebar) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}nav{min-height:0;overflow:auto;padding:14px 10px 10px;background:#1a1b1d;border-right:1px solid #343537;gap:2px}nav button{display:flex;align-items:center;gap:10px;flex:none;height:38px;padding:0 11px;position:relative;white-space:nowrap}nav button span{display:grid;place-items:center;width:21px;flex:none}nav button .ui-icon{width:20px;height:20px;vertical-align:0;color:#a9bbd1}nav button.active{background:#353638!important;color:#f2f7ff!important}nav button.active::before{content:"";position:absolute;left:0;height:19px;width:3px;border-radius:2px;background:#bbbcbe}nav button[data-page="Configurações"]{margin-top:8px}nav footer{margin-top:auto;flex:none;border:0;border-top:1px solid var(--edge);border-radius:0;padding:8px 10px 2px}
+main{height:100%;overflow:auto;scrollbar-gutter:stable;padding:20px 23px 26px}h1{font-size:28px;letter-spacing:-.45px;margin:0 0 8px;font-weight:700}h2{font-size:16px;font-weight:650;margin:0 0 13px}.toolbar{align-items:center;padding-bottom:10px;margin-bottom:16px;gap:9px;border-color:#38393b}.tabs button{padding:8px 9px;color:#aab9cb}.tabs button.active{border-bottom-color:#bbbcbe}.filters{gap:6px}.filters select{max-width:198px}button,select,input{border-color:#444547;background:#292a2c}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #9bc9ff;outline-offset:2px}.primary{background:#636466;border-color:#808183}
+.panel{background:var(--surface);border-color:var(--edge);border-radius:9px;padding:15px}.overview,.split,.bottom,.center,.rail{gap:15px}.overview{grid-template-columns:minmax(0,1fr) 248px}.split{grid-template-columns:minmax(0,1.8fr) minmax(218px,1fr)}.kpis{gap:9px}.kpis .panel{padding:12px;min-height:80px}.kpis strong{font-size:26px}.spark{width:38%;max-width:68px;margin-top:6px}small{color:var(--subtle)}.scroll{text-align:left}.panel th,.panel td{padding:8px 7px}.panel td{font-size:14px}.chart{max-height:235px}.legend button{font-size:12px}.legend button[aria-pressed=false]{opacity:.52}.item{border-color:#38393b}.item button{font-weight:650}.maps button{background:#252628;border-color:#47484a;min-height:75px}.maps button:hover{background:#333436}.track{background:#37383a}.rounds{gap:12px}.donut{width:109px}.donut div{background:var(--surface)}.empty{background:#1b1c1e;border-radius:6px;padding:12px}
+#bell{display:grid;place-items:center;width:36px;height:35px;padding:0}#bell .ui-icon{vertical-align:0}
+@media(max-width:1490px){.overview{grid-template-columns:1fr}.rail{grid-template-columns:1fr 1fr}}
+@media(max-width:1200px){:root{--sidebar:176px}main{padding:17px 16px}.split{grid-template-columns:minmax(0,1.9fr) minmax(210px,1fr)}.filters select{max-width:175px}.panel{padding:12px}.panel td,.panel th{padding:7px 5px}}
+@media(max-width:950px){.split,.bottom{grid-template-columns:1fr}}
+
+:root{--chrome:55px;--toolbar:0px}
+.title-context{display:flex;align-items:center;gap:8px;padding:0 12px 0 0}
+.title-context select{max-width:258px;font-size:13px;background:#2a2b2d}
+.window-actions{border-left:1px solid #343537}
+.window-actions[hidden]{display:none}
+html{scrollbar-color:#58595b #1a1b1d}
+.task{display:flex;align-items:baseline;gap:8px}
+.task input{flex:none;accent-color:#9e9fa1}
+@media(min-width:1390px) and (max-width:1490px){.overview{grid-template-columns:minmax(0,1fr) 223px}.rail{grid-template-columns:minmax(0,1fr)}}
+
+/* Continuous desktop surface */
+:root{--chrome:39px;--frame:#18191b;--surface:#18191b;--inset:#18191b;--edge:#38393b}
+body,.titlebar,nav,.panel,.empty,.donut div{background:var(--frame)}
+.titlebar,nav,.panel,.toolbar,nav footer,.item{border:0}
+.titlebar{padding-right:0}.drag-area{padding-left:17px;gap:8px;font-size:13px}.drag-area .ui-icon{width:19px;height:19px}
+.title-context{gap:5px;padding-right:5px}.title-context select,#bell{height:29px;padding-block:3px;border-color:transparent;background:transparent}
+#bell{width:30px}#bell:hover,.title-context select:hover{background:#323335}
+.window-actions{border:0}.window-actions button{width:41px}
+nav{padding-top:10px}nav button.active::before{content:none}nav button.active{background:#2c2d2f!important}
+nav footer{color:var(--subtle)}
+main{padding-top:14px}.toolbar{margin-bottom:10px}.tabs button{border-bottom:0}
+.tabs button.active{background:#2c2d2f!important;border-bottom:0;border-radius:6px}
+.panel{border-radius:0}.center,.rail,.overview,.split,.bottom{gap:13px}.kpis .panel{padding:9px 11px;min-height:72px}
+.kpis small{font-size:12px}.kpis strong{margin-top:2px}
+.panel th,.panel td{border-bottom:0}.panel th{background:transparent;color:#a7b6c9}.panel tbody tr:hover{background:#27282a}
+.maps button{background:#252628;border:0}.item{padding:7px 0}.empty{min-height:100px}.rail .panel{padding-top:9px}
+.bottom{margin-top:6px}
+@media(min-width:1201px) and (max-width:1389px){:root{--sidebar:186px}main{padding-inline:17px}.panel{padding:11px}.rail{grid-template-columns:1fr 1fr}}
+
+:root{--section:#202123;--section-line:#393a3c}
+.titlebar{border-bottom:1px solid #2c2d2f}nav{border-right:1px solid #323335;overflow-x:hidden}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:7px}.title-row h1{margin:0}
+.toolbar{border-bottom:1px solid #323335;margin-bottom:13px;row-gap:7px}
+.filters select{font-size:13px;padding:7px 6px}.tabs button{font-size:14px;padding-inline:8px}
+.panel{background:var(--section);border:1px solid var(--section-line);border-radius:10px}
+.donut div{background:var(--section)}.panel th{border-bottom:1px solid var(--section-line)}
+.item+.item{border-top:1px solid var(--section-line)}
+.kpis .panel{background:#1f2022}
+nav .sidebar-toggle{margin-bottom:5px;justify-content:flex-start;color:#adc2da;border:1px solid transparent}
+.sidebar-toggle:hover{border-color:#444547!important}
+.sidebar-toggle svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+html[data-nav-collapsed] .shell{--sidebar:57px}
+html[data-nav-collapsed] nav{padding-inline:6px}
+html[data-nav-collapsed] nav button{padding-inline:10px;gap:0}
+html[data-nav-collapsed] nav .nav-label,html[data-nav-collapsed] nav footer{display:none}
+html[data-nav-collapsed] nav .sidebar-toggle svg{transform:rotate(180deg)}
+.task{align-items:center;gap:9px}
+.task input[role=switch]{appearance:none;position:relative;flex:0 0 34px;width:34px;height:19px;margin:0;padding:0;border-radius:20px;border:1px solid #696a6c;background:#3b3c3e;cursor:pointer}
+.task input[role=switch]::before{content:"";position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:#c7d5e5;transition:transform .17s ease}
+.task input[role=switch]:checked{background:#297656;border-color:#41916d}
+.task input[role=switch]:checked::before{transform:translateX(15px);background:white}
+html{scrollbar-color:auto}*{scrollbar-width:auto;scrollbar-color:auto}
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#58595b;border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#828385}::-webkit-scrollbar-corner{background:transparent}
+#dialog{padding:0;border:1px solid #47484a;border-radius:16px;background:#222325;box-shadow:0 24px 72px #0007;max-height:calc(100dvh - 36px)}
+#dialog[open]{display:flex;flex-direction:column}
+#dialog::backdrop{background:#0c0d0fb0;backdrop-filter:blur(4px)}
+#dialog .head{margin:0;padding:22px 24px 13px;flex:none;align-items:flex-start}
+#dialog .head h2{font-size:24px;letter-spacing:-.025em;line-height:1.16}
+#close{border:0;background:transparent;padding:3px;width:30px;height:30px;flex:none}
+#close:hover{background:#393a3c}#body{padding:0 24px 23px;overflow:auto;min-height:0;overscroll-behavior:contain}
+#dialog.player-dialog{width:min(850px,calc(100vw - 36px))}
+.player-meta{margin:0 0 12px;color:#b0c1d4;font-size:13px}
+.player-summary{padding:11px 13px;background:#363739;border-radius:8px;color:#e3f1ff;margin:0 0 12px}
+.player-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 14px}
+.player-metrics div,.contribution{background:#1c1d1f;border:1px solid #3b3c3e;border-radius:8px;padding:10px 11px}
+.player-metrics strong{display:block;font-size:19px;margin-top:3px}
+.contributions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.contribution h3,.profile-heading{font-size:14px;margin:0 0 8px}
+.contribution strong{font-size:17px;display:block}.contribution small{display:block;margin-top:3px}
+.contribution-track{height:4px;background:#3a3b3d;margin:8px 0;border-radius:5px;overflow:hidden}
+.contribution-track span{display:block;height:100%;background:#aeafb1}
+.profile-caption{display:block;margin-bottom:14px}
+@media(prefers-reduced-motion:no-preference){#dialog[open]{animation:dialog-in .19s ease-out}@keyframes dialog-in{from{opacity:0;transform:translateY(7px) scale(.99)}}}
+@media(prefers-reduced-motion:reduce){.task input[role=switch]::before{transition:none}}
+@media(max-width:675px){.contributions{grid-template-columns:1fr 1fr}.player-metrics{grid-template-columns:1fr 1fr}}
+nav button .nav-label{width:auto;display:inline;white-space:nowrap}
+.contributions{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:740px){.contributions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:740px){nav button{height:35px}nav .sidebar-toggle{margin-bottom:4px}}
+
+/* Glass surfaces with a shared background */
+body{background:#191a1c}
+.titlebar,nav{background:#1c1d1fa3;border:0;backdrop-filter:blur(18px)}
+.toolbar{border:0;margin-bottom:15px}
+.panel,.glass-metrics{background:#242527;border:1px solid #accdf21a;border-radius:15px;box-shadow:inset 0 1px #d2e7ff0b;backdrop-filter:blur(18px)}
+.panel th,.item+.item{border:0}
+.glass-metrics{gap:0;padding:6px}.glass-metrics .panel{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:8px 13px}
+.overview{display:block}.overview .center{gap:13px}.overview .split{grid-template-columns:minmax(0,2.1fr) minmax(230px,1fr)}
+.donut div,.empty{background:#2e2f31}
+.panel .rounds{min-height:141px}
+#dialog{background:#242527;border-color:#a6c3e533}
+.player-metrics div,.contribution{background:transparent;border:0;border-radius:0;padding:5px 8px}
+.player-metrics,.contributions{border-radius:11px;background:#1617192c;padding:7px;margin-bottom:11px}
+.player-summary{background:#afb0b21d}
+.profile-caption{color:#a7bbd1}
+.player-directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.player-directory button{display:flex;align-items:center;gap:10px;text-align:left;background:#9bbbe913;border:0;padding:11px}
+.player-directory button:hover{background:#9bbbe928}
+.player-directory small{display:block}
+.player-directory .ui-icon{width:22px;height:22px}
+
+
+
+
+.profile-graphs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:10px;margin-bottom:12px}
+.profile-graph{padding:10px 11px;border-radius:10px;background:#1c1d1f6b;min-width:0}
+.profile-graph .chart{max-height:180px}.profile-graph small{display:block;margin-top:4px}
+.profile-graph select{font-size:12px;padding:4px 7px;margin-bottom:5px}
+.profile-match-detail{background:#1c1d1f83;border-radius:10px;padding:11px 12px;margin-bottom:14px}
+.profile-match-detail .player-metrics{margin-bottom:6px}
+.profile-match-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.profile-match-header h3{margin:0}
+.profile-match-header button{font-size:12px}
+
+
+.profile-match-events{display:flex;flex-wrap:wrap;gap:7px 14px;margin:7px 0 0}
+@media(max-width:650px){.profile-graphs{grid-template-columns:1fr}}
+
+/* In-app menus share the shell's material, including in the player dialog. */
+.cs2-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.menu-shell{display:inline-flex;position:relative;min-width:0;vertical-align:middle}
+.menu-trigger{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;background:#27282a;border:1px solid #93b7df32;color:#eaf4ff;min-height:36px;padding:6px 8px;font-size:13px;line-height:1.15;border-radius:8px}
+.menu-trigger .menu-value{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.menu-trigger:hover,.menu-trigger[aria-expanded=true]{background:#3e3f41;border-color:#8fbae982}
+.menu-trigger:disabled{opacity:.55;cursor:default}.menu-chevron{width:13px;height:13px;flex:none;color:#a7c3e3;transition:transform .16s ease}
+[aria-expanded=true]>.menu-chevron{transform:rotate(180deg)}
+.filters .menu-trigger{max-width:183px}
+.title-context .menu-trigger{max-width:262px;min-height:29px;background:transparent;border-color:transparent}
+.title-context .menu-trigger:hover,.title-context .menu-trigger[aria-expanded=true]{background:#bdd9ff1a;border-color:#a8cbef30}
+#bell{display:flex;width:auto;min-width:42px;gap:3px;align-items:center;padding-inline:5px}
+#bell .menu-chevron{width:10px;height:10px}
+.cs2-menu{position:fixed;inset:auto;margin:0;padding:5px;background:#2c2d2f;color:#f1f7ff;border:0;border-radius:10px;box-shadow:0 9px 30px #0b0c0ea8;max-width:calc(100vw - 16px);overscroll-behavior:contain}
+.cs2-menu [role=option]{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:0;background:transparent;min-height:32px;padding:6px 9px;white-space:normal;overflow-wrap:anywhere}
+.cs2-menu [role=option]:hover,.cs2-menu [role=option]:focus-visible{background:#434446;outline-offset:-2px}
+.cs2-menu [aria-selected=true]{background:#91bfff16;color:#d4e9ff}
+.menu-check{width:13px;height:13px;flex:none;color:#91caff}.cs2-menu [aria-selected=false] .menu-check{visibility:hidden}
+.notification-menu{padding:13px 14px;width:290px}
+.notification-menu h2{font-size:14px;margin:0 0 7px}.notification-menu p{margin:0;font-size:13px;color:#b9cce2}
+.cs2-tooltip{position:fixed;inset:auto;margin:0;border:0;border-radius:7px;padding:7px 9px;background:#1d1e20;color:#eff7ff;font:12px/1.42 "Segoe UI",sans-serif;max-width:min(255px,calc(100vw - 16px));box-shadow:0 5px 20px #07080aa8;pointer-events:none;overflow-wrap:anywhere}
+.metric-help{cursor:help;text-decoration:underline dotted #b5c6de6b;text-underline-offset:3px}
+.metric-help:focus-visible{outline:2px solid #a3cdff;outline-offset:3px;border-radius:2px}
+/* Player analysis: one continuous surface, with the two plots sharing a baseline. */
+#dialog.player-dialog{width:min(920px,calc(100vw - 36px));border:0;background:#242527;box-shadow:0 24px 70px #090a0ca3}
+.player-dialog .head{padding:21px 27px 6px}.player-dialog .head h2{font-size:29px;font-weight:690}.player-dialog #body{padding:0 27px 20px}
+.player-dialog .player-meta{margin:0 0 10px;color:#bdd0e5}
+
+
+
+.player-dialog .player-summary{background:none;padding:0;margin:0 0 10px;color:#c5d8ec;font-size:13px}
+.player-dialog .player-metrics{background:none;padding:0 0 10px;margin:0 0 14px;border-radius:0;border-bottom:1px solid #a3c3e728;gap:5px 16px}
+.player-dialog .player-metrics div{padding:0}.player-dialog .player-metrics strong{font-size:22px}
+.player-dialog .profile-graphs{grid-template-columns:minmax(0,1fr) minmax(0,1.53fr);gap:24px;margin:0 0 13px}
+.player-dialog .profile-graph{background:none;padding:0;border-radius:0}
+.player-dialog .profile-graph .chart{height:153px}
+.player-dialog .profile-graph .profile-heading{margin-bottom:4px}
+.player-dialog .profile-graph small{font-size:11px}
+.player-dialog .profile-graph .menu-trigger{min-height:27px;padding:3px 6px;font-size:12px}
+.player-dialog .contributions{background:none;border-top:1px solid #a3c3e728;padding:7px 0 0;border-radius:0;margin-bottom:8px;gap:13px}
+.player-dialog .contribution{padding:0}.player-dialog .contribution h3{margin-bottom:3px}
+.player-dialog .contribution strong{font-size:14px}.player-dialog .contribution small{font-size:11px}
+.player-dialog .profile-match-detail{background:none;border-radius:0;padding:0;margin-bottom:9px}
+.player-dialog .profile-match-detail:focus{outline:none}
+.player-dialog .profile-match-header h3{font-size:20px}
+.player-dialog .profile-match-detail .player-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 14px;margin-bottom:6px}
+.player-dialog .profile-match-detail .player-metrics strong{font-size:18px}
+@media(max-width:650px){.player-dialog .profile-graphs{grid-template-columns:1fr;gap:12px}.player-dialog #body{padding-inline:17px}}
+@media(prefers-reduced-motion:reduce){.menu-chevron{transition:none}}
+
+/* Neutral surfaces keep data colors distinct from the interface. */
+:root{--frame:#161718;--surface:#222223;--inset:#181819;--edge:#40403e;--subtle:#b9babc;--accent:#b9babc;--text:#eff0f2}
+body{background:#191a1c;color:#eff0f2}
+.titlebar,nav{background:#1c1c1cd4;color:#e8e9eb}nav button,.drag-area,.workspace{color:#cfd0d2}
+nav button.active{background:#333436!important;color:#f5f6f8!important}
+nav button .ui-icon,.drag-area .ui-icon,.active .ui-icon{color:#c7c8ca}nav .sidebar-toggle{color:#bdbec0}.sidebar-toggle:hover{border-color:#535456!important}
+.panel,.glass-metrics{background:#222326;border-color:#d4d5d71c;box-shadow:inset 0 1px #eff0f209}
+.panel th,small,.muted,.empty,.chart text{color:#bfc0c2}.chart text{fill:#bfc0c2}
+.panel tbody tr:hover,.maps button:hover{background:#353638}
+.tabs button{color:#bdbec0}.tabs button.active{background:#333436!important;color:#f3f4f6!important}
+button,select,input{background:#2e2d2c;border-color:#454648}
+button:hover,select:hover{background:#38393b}
+button:focus-visible,select:focus-visible,input:focus-visible,.metric-help:focus-visible{outline-color:#babbbd}
+.primary{background:#393a3c;border-color:#68696b;color:#f1f2f4}.primary:hover{background:#454648}.primary .ui-icon{color:#c8c9cb}
+.link{color:#dedfe1}.link:hover{background:transparent;color:#f0f1f3}
+#bell,.window-actions button,.menu-chevron{color:#c6c7c9}#bell:hover,.window-actions button:hover{background:#363739}#bell .ui-icon{color:#c6c7c9}#brandIcon .ui-icon{color:#c7c8ca}
+.menu-trigger,.title-context .menu-trigger:hover,.title-context .menu-trigger[aria-expanded=true]{background:#2e2f31;color:#eff0f2;border-color:#cacbcd34}
+.title-context .menu-trigger:not(:hover):not([aria-expanded=true]){background:transparent;border-color:transparent}
+.menu-trigger:hover,.menu-trigger[aria-expanded=true]{background:#38393b;border-color:#a1a2a488}
+.cs2-menu{background:#28292b;color:#f4f5f7;box-shadow:0 9px 30px #0b0908aa}
+.cs2-menu [role=option]:hover,.cs2-menu [role=option]:focus-visible{background:#3b3c3e}
+.cs2-menu [aria-selected=true]{background:#9e9fa129;color:#e1e2e4}.menu-check{color:#bbbcbe}
+.cs2-tooltip{background:#262729;color:#f1f2f4}.notification-menu p{color:#c5c6c8}
+.metric-help{text-decoration-color:#babbbd6e}
+#dialog,#dialog.player-dialog{background:#242527;color:#eeeff1;box-shadow:0 24px 70px #0009;border-color:#cbccce33}
+#dialog::backdrop{background:#0f0e0dd0}
+
+
+
+.player-dialog .player-meta,.player-dialog .player-summary,.profile-caption{color:#c6c7c9}
+.player-dialog .player-metrics,.player-dialog .contributions{border-color:#c5c6c828}
+.contribution-track,.track{background:#424345}.contribution-track span{background:#a8a9ab}
+
+
+
+#close .ui-icon{color:#cacbcd}#close:hover{background:#3c3d3f}
+.donut div,.empty{background:#272624}.maps button,.player-directory button{background:#cecfd115}
+::-webkit-scrollbar-thumb{background:#5d5e60}::-webkit-scrollbar-thumb:hover{background:#7b7c7e}
+::selection{background:#b9babc;color:#1b1c1e}
+
+.profile-scope{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:4px 0 11px;margin:0 0 12px;border-bottom:1px solid #c5c6c828}
+.player-dialog .profile-scope .player-meta{margin:0}
+.profile-scope>div{display:flex;align-items:center;gap:8px;min-width:0}
+.profile-scope label{color:#c6c7c9;font-size:12px}
+.profile-scope .menu-trigger{max-width:min(370px,65vw);min-width:151px}
+.cs2-menu[aria-label="Partida do jogador"]{max-width:min(430px,calc(100vw - 16px));overflow:auto}
+#dialog.player-dialog{margin:18px auto auto}
+.chart-point{cursor:crosshair;stroke:transparent;stroke-width:10px;pointer-events:all;outline:none}
+.chart-point:hover,.chart-point:focus-visible{stroke:#dcdddf64;stroke-width:5px}
+.cs2-tooltip.chart-tip{min-width:165px;padding:10px 12px;box-shadow:0 8px 26px #050403b0}
+.chart-tip strong,.chart-tip .chart-tip-value,.chart-tip small{display:block}
+.chart-tip strong{font-size:13px;color:#f3f4f6}
+.chart-tip .chart-tip-value{font-size:16px;font-weight:650;color:#c7c8ca;margin:3px 0}
+.chart-tip small{font-size:11px;color:#c2c3c5}
+.match-comparison{display:grid;gap:8px}.match-bar-label{display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.match-bar-track{height:4px;background:#38393b;border-radius:5px;margin-top:4px;overflow:hidden}
+.match-bar-track i{height:100%;display:block;background:#b9babc}.match-bar-track.reference i{background:#959698}
+.match-chart-note{margin-top:8px}
+
+.chart-tip strong{display:flex;align-items:center;gap:7px}
+.chart-tip-swatch,.match-chart-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.profile-graph .match-chart-legend{margin:0 0 9px;color:#c5c6c8}
+.match-chart-legend i{background:#b9babc;margin-right:3px}.match-chart-legend i+i{background:#959698;margin-left:8px}
+.coverage-note{font-size:12px;color:#c4c8ce;margin:0}#brandIcon{width:25px;height:25px;flex:none}.player-metrics{row-gap:10px}
+.chart-hit{fill:transparent;cursor:crosshair;pointer-events:all}
+.chart-guide{stroke:#a8adb56b;stroke-width:1;stroke-dasharray:3 3;visibility:hidden;pointer-events:none}
+.chart-guide-visible{visibility:visible}
+.chart-tip{max-width:min(380px,calc(100vw - 16px));font-variant-numeric:tabular-nums}
+.chart-tip .chart-tip-date{margin:2px 0 7px}
+.chart-tip-grid{display:grid;grid-template-columns:minmax(70px,1fr) max-content max-content;column-gap:10px;row-gap:3px;align-items:baseline}
+.chart-tip-header{font-size:11px;color:#bdbfc5;padding-bottom:2px;border-bottom:1px solid #ffffff2b}
+.chart-tip-player{display:flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.chart-tip-current,.chart-tip-total{text-align:right;font-variant-numeric:tabular-nums}
+.chart-tip-current{font-weight:700;color:#f1f3f6}.chart-tip-total{color:#c5c9d1}
+
+.recent-map-value{display:inline-block;margin-right:4px;padding:2px 5px;border-radius:4px;background:#ffffff11;color:#edf0f4;font-size:11px;min-width:28px;text-align:center;cursor:help}
+.recent-map-value:focus-visible{outline:1px solid #d2d5db;outline-offset:1px}
+.player-note-form{display:flex;align-items:flex-end;flex-wrap:wrap;gap:7px 9px;margin:0 0 12px}
+.player-note-form label{display:grid;gap:4px;color:#cdd0d6;font-size:12px}
+.player-note-form input{height:32px;padding:4px 8px}.player-note-form input[type=number]{width:120px}
+.player-note-form button{min-height:32px;padding:4px 8px}.player-note-form output{color:#c9ced8;font-size:12px;margin-bottom:6px}
+.player-match-note{margin:0 0 13px;border-bottom:1px solid #ffffff20;padding-bottom:8px}
+.player-match-note summary{cursor:pointer;color:#e2e6ed;font-size:13px}.player-match-note p{font-size:12px;color:#bfc4cc;margin:6px 0 8px}
+.manual-stat{color:#c5c9d1;font-size:10px;margin-left:2px}.manual-stats-note{display:block;margin-top:7px}</style><link rel="stylesheet" href="desktop.css"><script defer src="settings/index.js">
+</script><script defer src="faceit/index.js"></script><div class="titlebar"><div class="drag-area" id="windowDrag" data-tauri-drag-region><svg id="brandIcon" data-tauri-drag-region xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path data-tauri-drag-region d="M9 12 H55 V22 H37 V52 H27 V22 H9 Z" fill="#e5e7eb"/><path data-tauri-drag-region d="M43 30 H53 L44 41 L53 52 H43 L34 41 Z" fill="#8b9099"/></svg> Tactix</div><div class="title-context"><button id="extension-open" type="button" data-help="Abre o assistente de integração com o navegador."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h4a2 2 0 0 1 2 2v1.3a3 3 0 1 1 3.7 3.7H20a1 1 0 0 1 1 1v4h-2a2 2 0 1 0 0 4h2v1a2 2 0 0 1-2 2h-5v-2a2 2 0 0 0-4 0v2H6a2 2 0 0 1-2-2v-5h2a2 2 0 1 0 0-4H4V7a2 2 0 0 1 2-2h3z"/></svg><span>Extensão</span></button><button id="bell" aria-label="Notificações"></button></div><div class="window-actions" aria-label="Controles da janela"><button id="windowMin" title="Minimizar" aria-label="Minimizar"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 8h10" stroke="currentColor" fill="none"/></svg></button><button id="windowMax" title="Maximizar" aria-label="Maximizar"></button><button id="windowClose" class="close-window" title="Fechar" aria-label="Fechar"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" fill="none"/></svg></button></div></div><div class="shell"><nav id="nav" aria-label="Navegação principal"></nav><main><div class="title-row"><h1 id="title"></h1><div class="dashboard-actions"><div id="dashboard-source-control"><label for="dashboard-source">Fonte dos dados</label><select id="dashboard-source" aria-label="Fonte dos dados"><option value="local">Registros locais</option><option value="faceit">FACEIT</option><option value="rushfy">Rushfy</option><option value="demo">Demos locais</option></select></div><div id="rushfy-profile-control" hidden><label for="rushfy-profile">Perfil Rushfy</label><select id="rushfy-profile" aria-label="Perfil Rushfy"><option value="">Nenhum perfil capturado</option></select></div><button id="faceit-pick" class="primary" type="button" hidden>Pesquisar na FACEIT</button></div></div><div class="toolbar"><div id="tabs" class="tabs"></div><div class="filters"><select id="period" aria-label="Período"><option value="90">Últimos 90 dias</option><option value="30">Últimos 30 dias</option><option value="0">Todo o período</option></select><select id="league" aria-label="Campeonato"></select><select id="kind" aria-label="Tipo"><option value="">Todos os tipos</option><option>Oficial</option><option>Pracc</option></select></div></div><p id="status" role="status"></p><div id="screen"></div></main></div><dialog id="dialog" aria-labelledby="modalTitle"><div class="head"><h2 id="modalTitle" tabindex="-1" autofocus></h2><button id="close" aria-label="Fechar"></button></div><div id="body"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const nav=['Dashboard','Equipe','Jogadores','Partidas','Campeonatos','Analytics','Avaliador','Benchmarks','Scouting','Treinamento','Prancheta','Map Pool','Configurações','Demo Test'];
+const shapes={"house":[["path",{"d":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"},{"r":"grow","d":0.1,"o":[12,21]},"cut"],["path",{"d":"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"},{"r":"press","a":0.04,"o":[12,21]},"fill"]],"users":[["path",{"d":"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"},{"r":"rise","d":0.05,"a":1,"o":[9,18]},"fill"],["path",{"d":"M16 3.128a4 4 0 0 1 0 7.744","fill":"none"},{"r":"slide","d":0.1,"x":1,"a":1,"o":[19,12.064]},"fill"],["path",{"d":"M22 21v-2a4 4 0 0 0-3-3.87","fill":"none"},{"r":"slide","d":0.1,"x":1,"a":1,"o":[19,12.064]},"fill"],["circle",{"cx":"9","cy":"7","r":"4"},{"r":"float","a":1.5,"o":[9,7]},"fill"]],"user":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"},{"r":"rise","d":0.08,"a":1,"o":[12,18]},"fill"],["circle",{"cx":"12","cy":"7","r":"4"},{"r":"float","a":2,"o":[12,7]},"fill"]],"gamepad-2":[["line",{"x1":"6","x2":"10","y1":"11","y2":"11"},{"r":"spin","d":0.1,"a":90,"o":[8,11]},"line"],["line",{"x1":"8","x2":"8","y1":"9","y2":"13"},{"r":"spin","d":0.1,"a":90,"o":[8,11]},"line"],["line",{"x1":"15","x2":"15.01","y1":"12","y2":"12"},{"r":"pop","d":0.15,"o":[15.005,12]},"line"],["line",{"x1":"18","x2":"18.01","y1":"10","y2":"10"},{"r":"pop","d":0.23,"o":[18.005,10]},"line"],["path",{"d":"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"},{"r":"wobble","a":5,"o":[12,12]},"fill"]],"trophy":[["path",{"d":"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2","fill":"none"},{"r":"fade","d":0.05,"o":[12,18.33]},"fill"],["path",{"d":"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2","fill":"none"},{"r":"fade","d":0.05,"o":[12,18.33]},"fill"],["path",{"d":"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3","fill":"none"},{"r":"float","a":2,"o":[12,8.5]},"fill"],["path",{"d":"M4 22h16","fill":"none"},{"r":"growX","d":0.1,"o":[12,22]},"fill"],["path",{"d":"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"},{"r":"float","a":2,"o":[12,8.5]},"fill"],["path",{"d":"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3","fill":"none"},{"r":"float","a":2,"o":[12,8.5]},"fill"]],"chart-bar":[["path",{"d":"M3 3v16a2 2 0 0 0 2 2h16","fill":"none"},{"r":"fade","o":[12,12]},"fill"],["path",{"d":"M7 16h8","fill":"none"},{"r":"growX","d":0.16,"o":[7,16]},"fill"],["path",{"d":"M7 11h12","fill":"none"},{"r":"growX","d":0.08,"o":[7,11]},"fill"],["path",{"d":"M7 6h3","fill":"none"},{"r":"growX","o":[7,6]},"fill"]],"target":[["circle",{"cx":"12","cy":"12","r":"10"},{"r":"press","a":0.04,"o":[12,12]},"fill"],["circle",{"cx":"12","cy":"12","r":"6"},{"r":"press","d":0.06,"a":0.08,"o":[12,12]},"cut"],["circle",{"cx":"12","cy":"12","r":"2"},{"r":"pop","d":0.12,"a":0.5,"o":[12,12]},"cut"]],"chart-line":[["path",{"d":"M3 3v16a2 2 0 0 0 2 2h16","fill":"none"},{"r":"fade","d":0.2,"o":[12,12]},"fill"],["path",{"d":"m19 9-5 5-4-4-3 3","fill":"none"},{"r":"draw","o":[13,11.5]},"fill"]],"search":[["path",{"d":"M14 3.072a8 8 0 0 1 2.32 11.834l5.387 5.387a1 1 0 0 1 -1.414 1.414l-5.388 -5.387a8 8 0 1 1 -.905 -13.249","stroke":"none"},{"r":"swing","a":14,"o":[11,11]}]],"clipboard-list":[["rect",{"width":"8","height":"4","x":"8","y":"2","rx":"1","ry":"1"},{"r":"lift","o":[12,4]},"fill"],["path",{"d":"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2","fill":"none"},{"r":"press","a":0.04,"o":[12,13]},"fill"],["path",{"d":"M12 11h4","fill":"none"},{"r":"growX","d":0.15,"o":[14,11]},"fill"],["path",{"d":"M12 16h4","fill":"none"},{"r":"growX","d":0.23,"o":[14,16]},"fill"],["path",{"d":"M8 11h.01","fill":"none"},{"r":"pop","d":0.1,"o":[8.005,11]},"fill"],["path",{"d":"M8 16h.01","fill":"none"},{"r":"pop","d":0.18,"o":[8.005,16]},"fill"]],"layout-dashboard":[["rect",{"width":"7","height":"9","x":"3","y":"3","rx":"1"},{"r":"grow","o":[6.5,3]},"fill"],["rect",{"width":"7","height":"5","x":"14","y":"3","rx":"1"},{"r":"growX","d":0.06,"o":[14,5.5]},"fill"],["rect",{"width":"7","height":"9","x":"14","y":"12","rx":"1"},{"r":"grow","d":0.12,"o":[17.5,21]},"fill"],["rect",{"width":"7","height":"5","x":"3","y":"16","rx":"1"},{"r":"growX","d":0.18,"o":[3,18.5]},"fill"]],"box":[["path",{"d":"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"},{"r":"jelly","a":0.06,"o":[12,22]},"fill"],["path",{"d":"m3.3 7 8.7 5 8.7-5"},{"r":"jelly","a":0.06,"o":[12,22]},"line"],["path",{"d":"M12 22V12"},{"r":"grow","d":0.1,"o":[12,22]},"line"]],"upload":[["path",{"d":"M12 3v12","fill":"none"},{"r":"bounce","y":-1,"a":3,"o":[12,9]},"fill"],["path",{"d":"m17 8-5-5-5 5","fill":"none"},{"r":"bounce","y":-1,"a":3,"o":[12,9]},"fill"],["path",{"d":"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4","fill":"none"},{"r":"press","d":0.15,"a":0.06,"o":[12,21]},"fill"]],"settings":[["path",{"d":"M14.647 4.081a.724 .724 0 0 0 1.08 .448c2.439 -1.485 5.23 1.305 3.745 3.744a.724 .724 0 0 0 .447 1.08c2.775 .673 2.775 4.62 0 5.294a.724 .724 0 0 0 -.448 1.08c1.485 2.439 -1.305 5.23 -3.744 3.745a.724 .724 0 0 0 -1.08 .447c-.673 2.775 -4.62 2.775 -5.294 0a.724 .724 0 0 0 -1.08 -.448c-2.439 1.485 -5.23 -1.305 -3.745 -3.744a.724 .724 0 0 0 -.447 -1.08c-2.775 -.673 -2.775 -4.62 0 -5.294a.724 .724 0 0 0 .448 -1.08c-1.485 -2.439 1.305 -5.23 3.744 -3.745a.722 .722 0 0 0 1.08 -.447c.673 -2.775 4.62 -2.775 5.294 0zm-2.647 4.919a3 3 0 1 0 0 6a3 3 0 0 0 0 -6","stroke":"none"},{"r":"spin","a":180,"o":[12,12]}]],"bell":[["path",{"d":"M10.268 21a2 2 0 0 0 3.464 0","fill":"none"},{"r":"slide","d":0.08,"x":1,"a":1.5,"o":[12,21.5]},"fill"],["path",{"d":"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"},{"r":"ring","a":16,"o":[12,3]},"fill"]],"x":[["path",{"d":"M6.707 5.293l5.293 5.292l5.293 -5.292a1 1 0 0 1 1.414 1.414l-5.292 5.293l5.292 5.293a1 1 0 0 1 -1.414 1.414l-5.293 -5.292l-5.293 5.292a1 1 0 1 1 -1.414 -1.414l5.292 -5.293l-5.292 -5.293a1 1 0 0 1 1.414 -1.414","stroke":"none"},{"r":"spin","a":90,"o":[12,12]}]],"shield":[["path",{"d":"M11.884 2.007l.114 -.007l.118 .007l.059 .008l.061 .013l.111 .034a.993 .993 0 0 1 .217 .112l.104 .082l.255 .218a11 11 0 0 0 7.189 2.537l.342 -.01a1 1 0 0 1 1.005 .717a13 13 0 0 1 -9.208 16.25a1 1 0 0 1 -.502 0a13 13 0 0 1 -9.209 -16.25a1 1 0 0 1 1.005 -.717a11 11 0 0 0 7.531 -2.527l.263 -.225l.096 -.075a.993 .993 0 0 1 .217 -.112l.112 -.034a.97 .97 0 0 1 .119 -.021z","stroke":"none"},{"r":"redraw","o":[12,12.001]}]],"arrow-right":[["path",{"d":"M20.781 12.531l-6.75 6.75A0.75 0.75 0 0 1 12.75 18.75V12.75H3.75a0.75 0.75 0 0 1 0-1.5h9V5.25a0.75 0.75 0 0 1 1.281-0.531l6.75 6.75A0.75 0.75 0 0 1 20.781 12.531Z","stroke":"none"},{"r":"shoot","x":1,"a":6,"o":[12,12]}]]};
+let nextMask=0;
+function icon(name){
+ const id='pulso-'+(++nextMask), nodes=shapes[name];
+ const element=([tag,attrs],mode)=>{
+   const outline=mode==='line'||attrs.fill==='none'||tag==='line'||tag==='polyline';
+   const paint=mode==='visible'?'currentColor':'black';
+   const style={...attrs,fill:outline?'none':paint,stroke:outline?paint:'none'};
+   return '<'+tag+' '+Object.entries(style).map(([k,v])=>k.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())+'="'+v+'"').join(' ')+'/>';
+ };
+ const holes=nodes.filter(n=>n[3]==='cut'||n[3]==='line');
+ const solids=nodes.filter(n=>n[3]!=='cut'&&n[3]!=='line');
+ return '<svg class="ui-icon icon-'+name+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" style="mask-type:luminance"><rect width="24" height="24" fill="white"/>'+holes.map(n=>element(n,n[3])).join('')+'</mask></defs><g mask="url(#'+id+')">'+solids.map(n=>element(n,'visible')).join('')+'</g>'+(name==='target'?'<circle cx="12" cy="12" r="2" fill="currentColor"/>':'')+'</svg>';
+}
+const icons=["house","users","user","gamepad-2","trophy","chart-bar","target","chart-line","search","clipboard-list","layout-dashboard","box","settings","gamepad-2"];
+const tabs=['Visão Geral','Últimas Partidas','Evolução','Mapas','Comparativo'];
+const analysisTabs=['Placar','Economia','Clutches','Confronto direto','Funções','Análise de mapa','Utilitários'];
+const dashboardTabs=[tabs[0],...analysisTabs,tabs[1],tabs[2],tabs[3],tabs[4]];
+let demoDashboardTabs=new Set([tabs[0]]);
+
+function dashboardTabsFor(matches,isDemo){
+ if(isDemo)return demoDashboardTabs;
+ const available=new Set([tabs[0]]);
+ if(!matches.length)return available;
+ const stats=matches.flatMap(match=>match.stats);
+ const has=(...fields)=>stats.some(stat=>fields.some(key=>Number.isFinite(stat[key])));
+ if(stats.length)available.add('Placar');
+ if(has('clutchAttempts','clutchWins'))available.add('Clutches');
+ if(new Set(stats.map(stat=>stat.name)).size>1)available.add('Confronto direto');
+ if(stats.some(stat=>stat.role&&stat.role!=='—')||has('openingWins','tradeWins','flashes'))available.add('Funções');
+ if(has('flashes','flashSuccesses','flashAssists','flashed','utilityDamage'))available.add('Utilitários');
+ available.add('Últimas Partidas');
+ if(matches.length>1&&has('k','d','rating','adr','kast','kastPercent'))available.add('Evolução');
+ if(matches.some(match=>match.map))available.add('Mapas');
+ return available;
+}
+
+function drawDashboardTabs(available){
+ $('tabs').innerHTML=dashboardTabs.filter(name=>available.has(name)).map(name=>'<button data-tab="'+name+'" class="'+(name===tab?'active':'')+'" aria-pressed="'+(name===tab)+'">'+name+'</button>').join('');
+}
+
+function matchOverviewCard({map,won,lost,home,away,date}){
+ const cleaned=String(map??'').replace(/^de_/i,'');
+ const short=cleaned.replace(/[^a-z0-9]/gi,'').toLowerCase();
+ const id=short==='dustii'?'dust2':short;
+ const photos=['ancient','anubis','cache','dust2','inferno','mirage','nuke','overpass','train','vertigo'];
+ const name=cleaned.replace(/_/g,' ').replace(/^./,ch=>ch.toUpperCase())||'Mapa não informado';
+ return '<section class="dashboard-match-card" aria-label="Placar da partida em destaque">'+
+  (photos.includes(id)?'<img src="/demo/maps/de_'+id+'.webp" alt="" class="dashboard-match-photo">':'')+
+  '<div class="dashboard-match-main"><small>'+esc(date||'Partida selecionada')+'</small><strong>'+esc(name)+'</strong></div><div class="dashboard-match-score">'+
+  '<span>'+esc(home||'Equipe')+'</span><strong>'+fmt(won,0)+' <i>×</i> '+fmt(lost,0)+'</strong><span>'+esc(away||'Adversário')+'</span></div></section>';
+}
+const colors=['#498feb','#aa72ed','#f2c471','#53d585','#ff646f'];
+const keys=['Rating','ADR','K/D','KAST'];
+const chartKeys=[...keys,'Impact','Impacto est.','KPR','APR','HS%','Dano util./round'];
+const day=86400000,today=Date.parse(new Date().toISOString().slice(0,10)),iso=t=>new Date(t).toISOString().slice(0,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(key){const value=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(value))throw Error('Dados inválidos');return value}
+let local=[],faceitSnapshot=null,faceitPicking=true;
+const categorySpecs=[
+ {label:'Opening',won:'openingWins',attempts:'openingAttempts',unit:'dos primeiros abates'},
+ {label:'Trading',won:'tradeWins',attempts:'tradeAttempts',unit:'das trocas concluídas'},
+ {label:'Clutch',won:'clutchWins',attempts:'clutchAttempts',unit:'dos clutches vencidos'},
+ {label:'Flashes',won:'flashSuccesses',attempts:'flashes',unit:'das flashes efetivas'}
+];
+let rushfyProfiles=[],rushfyProfileId='',rushfyMatches=[],rushfyRevision=null,rushfyLoading=false,rushfyRequest=0;
+try{local=load('cs2-matches')}catch{$('status').textContent='Não foi possível ler o armazenamento local.'}
+let page=nav[0],tab=tabs[0],metric='Rating',compareMetric='Rating',selectedMap='',dashboardRadarPlayer='';
+try{const saved=JSON.parse(localStorage.getItem('cs2-faceit-snapshot')||'null');if(Array.isArray(saved?.matches)){faceitSnapshot=saved;faceitPicking=false}}catch{}
+const hidden=new Set(),usingFaceit=()=>page==='Dashboard'&&$('dashboard-source').value==='faceit',source=()=>withPlayerNotes(usingFaceit()?(faceitSnapshot?.matches??[]):usingRushfy()?rushfyMatches:local);
+
+ const annotationStorage='tactix-player-notes-v1';
+let playerNotes={};
+try{
+ const saved=JSON.parse(localStorage.getItem(annotationStorage)||'{}');
+ if(saved&&typeof saved==='object'&&!Array.isArray(saved))playerNotes=saved;
+}catch{}
+function noteKey(match,name){
+ return JSON.stringify([usingFaceit()?'faceit':usingRushfy()?'rushfy:'+rushfyProfileId:'local',name,match?.id??null]);
+}
+function savePlayerNote(key,patch){
+ const updated={...playerNotes,[key]:patch};
+ try{localStorage.setItem(annotationStorage,JSON.stringify(updated));playerNotes=updated;return true}catch{return false}
+}
+function withPlayerNotes(records){
+ return records.map(match=>({...match,stats:match.stats.map(stat=>{
+   const roleNote=playerNotes[noteKey(null,stat.name)],mapNote=playerNotes[noteKey(match,stat.name)];
+   if(!roleNote&&!mapNote)return stat;
+   const nativeRating=Number.isFinite(stat.rating)&&!stat.ratingManual;
+   const nativeKast=(Number.isFinite(stat.kast)||Number.isFinite(stat.kastPercent))&&!stat.kastManual;
+   const rating=(!nativeRating&&Number.isFinite(mapNote?.rating))?{rating:mapNote.rating,ratingManual:true}:{};
+   const kast=(!nativeKast&&Number.isFinite(mapNote?.kastPercent))?{kastPercent:mapNote.kastPercent,kastManual:true}:{};
+   return {...stat,role:roleNote?.role||stat.role,...rating,...kast};
+ })}));
+}
+
+function recut(previous=false){
+ const p=Number($('period').value),league=$('league').value,kind=$('kind').value;
+ if(previous&&!p)return [];
+ const end=today-(previous?p*day:0);
+ return source().filter(m=>(!p||Date.parse(m.date)<=end&&Date.parse(m.date)>end-p*day)&&(!league||m.league===league)&&(!kind||m.kind===kind));
+}
+function leagues(){
+ const old=$('league').value;
+ $('league').replaceChildren(new Option('Todos os campeonatos',''),...[...new Set(source().map(m=>m.league))].map(x=>new Option(x,x)));
+ if([...$('league').options].some(o=>o.value===old))$('league').value=old;
+}
+function data(matches,name){
+ let kills=0,deaths=0,rounds=0,damage=0,damageRounds=0,kast=0,kastRounds=0,rating=0,ratingRounds=0;
+ let impact=0,impactRounds=0,impactKills=0,assists=0,assistRounds=0,headshots=0,headshotKills=0,utilDamage=0,utilRounds=0;
+ for(const match of matches)for(const stat of match.stats){
+  if(name&&stat.name!==name)continue;
+  const r=match.won+match.lost;
+  kills+=stat.k;deaths+=stat.d;rounds+=r;
+  if(stat.damage!=null||stat.adr!=null){damage+=stat.damage??stat.adr*r;damageRounds+=r}
+  if(stat.kast!=null||stat.kastPercent!=null){kast+=stat.kast??stat.kastPercent*r/100;kastRounds+=r}
+  if(Number.isFinite(stat.rating)){rating+=stat.rating*r;ratingRounds+=r}
+  if(Number.isFinite(stat.impact)){impact+=stat.impact*r;impactRounds+=r}
+  if(Number.isFinite(stat.assists)){assists+=stat.assists;impactKills+=stat.k;assistRounds+=r}
+  if(Number.isFinite(stat.headshots)){headshots+=stat.headshots;headshotKills+=stat.k}
+  if(Number.isFinite(stat.utilityDamage)){utilDamage+=stat.utilityDamage;utilRounds+=r}
+ }
+ return {Rating:ratingRounds?rating/ratingRounds:null,ADR:damageRounds?damage/damageRounds:null,
+  'K/D':deaths?kills/deaths:kills?Infinity:null,KAST:kastRounds?100*kast/kastRounds:null,Impact:impactRounds?impact/impactRounds:null,
+  'Impacto est.':assistRounds?(2.13*impactKills+0.42*assists)/assistRounds-0.41:null,
+  KPR:rounds?kills/rounds:null,APR:assistRounds?assists/assistRounds:null,
+  'HS%':headshotKills?100*headshots/headshotKills:null,'Dano util./round':utilRounds?utilDamage/utilRounds:null};
+}
+function chooseTrendMetric(matches,preferred,name){
+ const available=data(matches,name);
+ return [preferred,'ADR','K/D','KPR',...chartKeys].find(key=>Number.isFinite(available[key]))||preferred;
+}
+const fmt=(v,n=2)=>v==null?'—':v===Infinity?'∞':v.toLocaleString('pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const show=(v,k)=>fmt(v,['ADR','KAST','HS%','Dano util./round'].includes(k)?1:2)+(['KAST','HS%'].includes(k)&&v!=null?'%':'');
+const empty=s=>'<div class="empty">'+esc(s)+'</div>';
+const panel=(title,body)=>'<section class="panel"><h2>'+title+'</h2>'+body+'</section>';
+const select=(id,value,options=keys)=>'<select id="'+id+'" aria-label="Métrica">'+options.map(k=>'<option '+(k===value?'selected':'')+'>'+k+'</option>').join('')+'</select>';
+const people=m=>[...new Map(m.flatMap(x=>x.stats.map(s=>[s.name,s.role])))].map(([name,role])=>({name,role,...data(m,name)})).sort((a,b)=>(b.Rating??-1)-(a.Rating??-1));
+const byDate=m=>[...m].sort((a,b)=>a.date.localeCompare(b.date));
+const table=(cols,rows)=>'<div class="scroll"><table><thead><tr>'+cols.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+const row=c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+function players(m,only){
+ const p=people(m).filter(x=>!only||x.name===only);
+ if(!p.length)return empty('Nenhum jogador no recorte.');
+ const available=data(m,only),impactColumn=Number.isFinite(available.Impact)?'Impact':'Impacto est.';
+ const recentMetric=chooseTrendMetric(m,'Rating',only);
+ const marked=(player,field)=>m.some(match=>match.stats.some(stat=>stat.name===player&&stat[field]));
+ const stamp=(player,field)=>marked(player,field)?'<sup class="manual-stat" aria-label="Inclui valor informado manualmente">*</sup>':'';
+ const hasManual=p.some(player=>marked(player.name,'ratingManual')||marked(player.name,'kastManual'));
+ return table(['#','Jogador','Função','Rating','K/D','Dano/round (ADR)','KAST',impactColumn,'Últimos mapas · '+recentMetric],p.map((x,i)=>row([i+1,'<button class="link" data-player="'+esc(x.name)+'">'+esc(x.name)+'</button>',esc(x.role),'<b class="'+(x.Rating==null?'':x.Rating>=1?'good':'bad')+'">'+show(x.Rating,'Rating')+stamp(x.name,'ratingManual')+'</b>',...['K/D','ADR','KAST',impactColumn].map(k=>show(x[k],k)+(k==='KAST'?stamp(x.name,'kastManual'):'')),byDate(m).filter(y=>y.stats.some(s=>s.name===x.name)).slice(-5).map(y=>{
+ const v=data([y],x.name)[recentMetric];
+ const label=y.map+' · '+y.date+' · '+recentMetric+': '+show(v,recentMetric);
+ return '<span class="recent-map-value" data-help="'+esc(label)+'" tabindex="0">'+show(v,recentMetric)+'</span>';
+ }).join(' ')])))+(hasManual?'<small class="manual-stats-note">* Inclui valor informado manualmente.</small>':'');
+}
+function games(m){return m.length?table(['Data','Adversário','Campeonato','Tipo','Mapa','Placar'],byDate(m).reverse().map(x=>row([x.date,'<button class="link" data-match="'+esc(x.id)+'">'+esc(x.opponent)+'</button>',esc(x.league),x.kind,esc(x.map),x.won+' × '+x.lost]))):empty('Nenhuma partida neste recorte.')}
+function groups(matches,weekly){
+ const grouped=new Map();
+ for(const m of byDate(matches)){
+  const t=Date.parse(m.date),week=iso(t-((new Date(t).getUTCDay()+6)%7)*day);
+  const id=weekly?week:m.id;
+  if(!grouped.has(id))grouped.set(id,{date:weekly?week:m.date,matches:[]});
+  grouped.get(id).matches.push(m);
+ }
+ return [...grouped.values()];
+}
+function spark(values){
+ const v=values.filter(Number.isFinite);if(v.length<2)return '';
+ const lo=Math.min(...v),hi=Math.max(...v);
+ return '<svg class="spark" viewBox="0 0 68 21" aria-hidden="true"><polyline fill="none" stroke="#498feb" stroke-width="2" points="'+v.map((x,i)=>[i*67/(v.length-1),19-17*(x-lo)/(hi-lo||1)].join(',')).join(' ')+'"/></svg>';
+}
+function kpis(m){
+ const v=data(m),prev=data(recut(true)),g=groups(m,true);
+ const primary=Number.isFinite(v.Rating)?'Rating':Number.isFinite(v['Impacto est.'])?'Impacto est.':'KPR';
+ const fourth=Number.isFinite(v.KAST)?'KAST':Number.isFinite(v['HS%'])?'HS%':Number.isFinite(v.APR)?'APR':'KAST';
+ return '<div class="kpis glass-metrics">'+[primary,'ADR','K/D',fourth,'Partidas'].map(k=>{
+ const count=k==='Partidas',x=count?m.length:v[k],delta=Number.isFinite(x)&&prev[k]>0&&Number.isFinite(prev[k])?100*(x/prev[k]-1):null;
+ return '<section class="panel"><small>'+k+'</small><strong>'+spark(g.map(y=>count?y.matches.length:data(y.matches)[k]))+(count?x:show(x,k))+'</strong>'+(delta==null?'':'<small class="'+(delta>=0?'good':'bad')+'" title="Variação relativa ao período anterior">'+(delta>=0?'+':'')+fmt(delta,1)+'%</small>')+'</section>';
+ }).join('')+'</div>';
+}
+function trend(m,weekly,{key=metric,selectId='trend',name}={}){
+ const metrics=data(m,name);
+ const options=chartKeys.filter(item=>Number.isFinite(metrics[item]));
+ key=chooseTrendMetric(m,key,name);
+ const g=groups(m,weekly),series=people(m).filter(p=>!name||p.name===name).map((p,i)=>({name:p.name,color:name?'#e8ba80':colors[i%colors.length],total:p[key],v:g.map(x=>data(x.matches,p.name)[key])}));
+ const v=series.flatMap(s=>s.v).filter(Number.isFinite);
+ if(!v.length)return select(selectId,key,options.length?options:[key])+empty('Sem dados de '+key+' no recorte.');
+ if(m.length===1){
+  const max=Math.max(0,...v),min=Math.min(0,...v),span=max-min||1;
+  const baseline=100*(-min)/span;
+  const ranking=[...series].sort((a,b)=>(b.total??-Infinity)-(a.total??-Infinity));
+  return select(selectId,key,options.length?options:[key])+'<figure class="match-metric"><figcaption>'+esc(m[0].map+' · '+m[0].date.split('-').reverse().join('/'))+'</figcaption><ul>'+
+   ranking.map(({name,color,total})=>{
+    const end=Number.isFinite(total)?100*(total-min)/span:baseline;
+    return '<li><span class="match-metric-name">'+esc(name)+'</span><span class="match-metric-track" aria-hidden="true"><i style="--start:'+Math.min(baseline,end)+'%;--width:'+Math.abs(end-baseline)+'%;--series:'+color+'"></i></span><strong>'+show(total,key)+'</strong></li>';
+   }).join('')+'</ul></figure>';
+ }
+ const lower=Math.min(...v),upper=Math.max(...v),pad=Math.max(.05,(upper-lower)*.12),lo=lower<0?lower-pad:Math.max(0,lower-pad),hi=Math.max(lo+.1,upper+pad),x=i=>g.length===1?292:46+i*493/(g.length-1),y=v=>130-110*(v-lo)/(hi-lo);
+ const grid=Array.from({length:5},(_,i)=>{const v=lo+i*(hi-lo)/4;return '<line x1="46" x2="539" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#303b49"/><text x="2" y="'+(y(v)+4)+'">'+fmt(v,1)+'</text>'}).join('');
+ const marks=g.map((a,i)=>i%Math.ceil(g.length/7)?'':'<text text-anchor="middle" x="'+x(i)+'" y="151">'+a.date.slice(5).split('-').reverse().join('/')+'</text>').join('');
+
+ const visible=series.filter(s=>name||!hidden.has(s.name));
+ const chartBuckets=g.map((group,index)=>{
+  const date=group.date.split('-').reverse().join('/');
+  const context=weekly?'Semana de '+date+' · '+group.matches.length+(group.matches.length===1?' mapa':' mapas'):date+' · '+group.matches[0].map+' · '+group.matches[0].opponent;
+  const left=index? (x(index-1)+x(index))/2:46;
+  const right=index===g.length-1?539:(x(index)+x(index+1))/2;
+  if(!visible.some(s=>Number.isFinite(s.v[index])))return '';
+  return '<g><rect class="chart-hit" x="'+left+'" y="16" width="'+(right-left)+'" height="120" data-chart-bucket="'+index+'" data-chart-context="'+esc(context)+'" data-chart-metric="'+esc(key)+'" data-chart-scope="'+(weekly?'Na semana':'No mapa')+'"/><line class="chart-guide" data-chart-guide="'+index+'" x1="'+x(index)+'" x2="'+x(index)+'" y1="16" y2="136"/></g>';
+ }).join('');
+ let firstPoint=true;
+ const lines=visible.map(s=>{
+ let path='',connected=false;
+ const dots=s.v.map((v,i)=>{
+   if(!Number.isFinite(v)){connected=false;return ''}
+   path+=(connected?'L':'M')+x(i)+' '+y(v)+' ';connected=true;
+   const value=show(v,key),total=show(s.total,key),tabIndex=firstPoint?0:-1;
+   firstPoint=false;
+   return '<circle class="chart-point" cx="'+x(i)+'" cy="'+y(v)+'" r="3.4" fill="'+s.color+'" data-chart-point="'+esc(s.name)+'" data-chart-index="'+i+'" data-chart-color="'+s.color+'" data-chart-value="'+esc(value)+'" data-chart-total="'+esc(total)+'" tabindex="'+tabIndex+'" aria-label="'+esc(s.name+' · '+key+': '+value+' · No recorte: '+total)+'"/>';
+  }).join('');
+ return '<path d="'+path+'" fill="none" stroke="'+s.color+'" stroke-width="2" pointer-events="none"/>'+dots;
+ }).join('');
+ return select(selectId,key,options.length?options:[key])+'<svg class="chart" viewBox="0 0 565 157" role="img" aria-label="Evolução de '+key+'">'+grid+marks+chartBuckets+lines+'</svg>'+(name?'':'<div class="legend">'+series.map(s=>'<button data-series="'+esc(s.name)+'" aria-pressed="'+!hidden.has(s.name)+'" style="color:'+s.color+'">'+esc(s.name)+'</button>').join('')+'</div>');
+}
+function rounds(m){
+ const w=m.reduce((n,a)=>n+a.won,0),l=m.reduce((n,a)=>n+a.lost,0),n=w+l;if(!n)return empty('Sem rounds no recorte.');
+ return '<div class="rounds"><div class="donut" style="--won:'+100*w/n+'%"><div><b>'+n+'</b><small>Rounds</small></div></div><div><p><span class="good">■</span> Vencidos '+fmt(100*w/n,1)+'%<br><small>'+w+' rounds</small></p><p><span class="bad">■</span> Perdidos '+fmt(100*l/n,1)+'%<br><small>'+l+' rounds</small></p></div></div>';
+}
+function pool(matches){
+ const played=[...new Set(matches.map(match=>match.map))];
+ if(!played.length)return empty('Nenhum mapa registrado neste recorte.');
+ return '<div class="maps">'+played.map(map=>{const list=matches.filter(match=>match.map===map), m=data(list),label=m.Rating!=null?'Rating':m.ADR!=null?'ADR':null;return '<button data-map="'+esc(map)+'">'+esc(map)+(label?'<b>'+label+' '+show(m[label],label)+'</b>':'')+'<small>'+list.length+(list.length===1?' mapa':' mapas')+'</small></button>'}).join('')+'</div>';
+}
+function compare(matches){
+ const value=data(matches)[compareMetric];
+ return select('comparison',compareMetric)+'<div class="bar"><small>Minha equipe</small><span class="track"></span><strong>'+show(value,compareMetric)+'</strong></div><small>Sem benchmark compatível para este recorte.</small>';
+}
+
+document.documentElement.setAttribute('data-nav-collapsed','');
+
+function faceitCoverage(matches){
+ const metrics=data(matches),unavailable=['Rating','KAST'].filter(key=>!Number.isFinite(metrics[key]));
+ if(!unavailable.length)return '';
+ const older=faceitSnapshot?.version!==2;
+ return '<p class="coverage-note">'+esc(unavailable.join(' e ')+' indisponível'+(unavailable.length===1?'':'is')+' neste recorte.')+(older?' Reimporte para carregar assistências e os campos adicionais da FACEIT.':'')+'</p>';
+}
+function render(){
+ const m=recut();
+ if(m.length&&page==='Dashboard')metric=chooseTrendMetric(m,metric);
+ $('title').textContent=page;
+ const main=document.querySelector('main');
+ if(main.dataset.page!==page){main.dataset.page=page;main.scrollTop=0}
+ const faceitSource=usingFaceit(),faceitView=faceitSource&&faceitPicking;
+ $('faceit-pick').hidden=!faceitSource||faceitView;
+ main.toggleAttribute('data-faceit-source',faceitView); main.toggleAttribute('data-faceit-records',faceitSource&&!faceitView);
+ $('dashboard-source-control').hidden=page!=='Dashboard';
+ const demoSource=page==='Dashboard'&&$('dashboard-source').value==='demo';
+ main.toggleAttribute('data-demo-dashboard',demoSource);
+ const availableTabs=dashboardTabsFor(m,demoSource);
+ if(page==='Dashboard'&&!availableTabs.has(tab))tab=tabs[0];
+ const rushfySource=usingRushfy(),rushfyProfile=rushfyProfiles.find(profile=>profile.id===rushfyProfileId);
+ main.toggleAttribute('data-rushfy-source',rushfySource);
+ $('rushfy-profile-control').hidden=!rushfySource;
+
+ const navButton=(label)=>{
+  const index=nav.indexOf(label);
+  return '<button type="button" aria-current="'+(label===page?'page':'false')+'" aria-label="'+label+'" title="'+label+'" data-page="'+label+'" class="'+(label===page?'active':'')+'"><span aria-hidden="true">'+icon(icons[index])+'</span><span class="nav-label">'+label+'</span></button>';
+ };
+ const links=['Dashboard','Jogadores','Avaliador','Treinamento'];
+ if(window.__TAURI__||location.hostname==='127.0.0.1'&&location.port==='1428')links.push('Demo Test');
+ $('nav').innerHTML='<div class="rail-group">'+links.map(navButton).join('')+'</div><div class="rail-bottom">'+navButton('Configurações')+'</div>';
+
+ if(page==='Dashboard'&&!faceitView)drawDashboardTabs(availableTabs);
+ else $('tabs').innerHTML='';
+ const recent=page==='Dashboard'&&!demoSource&&m.length?byDate(m).at(-1):null;
+ let body;
+ if(faceitView)body=window.cs2Faceit?.render()||empty('Carregando a consulta FACEIT.');
+ else if(page==='Demo Test')body='<section id="demo-test"></section>';
+ else if(demoSource||page==='Dashboard'&&analysisTabs.includes(tab))body='<section id="dashboard-analysis-tab"></section>';
+ else if(rushfySource&&!rushfyMatches.length)body=panel('Nenhuma captura Rushfy',empty('Abra a extensão em um perfil público da Rushfy e envie a captura para o Tactix.'));
+ else if(page==='Dashboard'&&tab===tabs[0]&&!m.length)body=panel('Sem partidas neste recorte',empty(source().length?'Ajuste o período ou os filtros para ver as partidas importadas.':'Selecione FACEIT ou Rushfy para carregar estatísticas. As demos ficam na aba Demo Test.'));
+ else if(page==='Dashboard'&&tab===tabs[0])body='<div class="desktop-analysis">'+(faceitSource&&faceitSnapshot?'<div class="dashboard-faceit-scope"><strong>'+esc(faceitSnapshot.name)+'</strong><small>'+ (faceitSnapshot.kind==='player'?'Jogador':'Time')+' · FACEIT · '+m.length+(m.length===1?' mapa':' mapas')+'</small></div>'+faceitCoverage(m):rushfySource?'<div class="dashboard-faceit-scope"><strong>'+esc(rushfyProfile?.name||'Perfil')+'</strong><small>'+(rushfyProfile?.kind==='team'?'Time':'Jogador')+' · Rushfy · '+m.length+(m.length===1?' mapa':' mapas')+'</small></div>':'')+(recent?matchOverviewCard({map:recent.map,won:recent.won,lost:recent.lost,home:recent.team||(rushfySource&&rushfyProfile?.kind==='team'?rushfyProfile.name:faceitSource&&faceitSnapshot?.kind==='team'?faceitSnapshot.name:faceitSource||rushfySource?'Equipe do jogador':'Equipe registrada'),away:recent.opponent,date:recent.date?.split('-').reverse().join('/')}):'')+kpis(m)+'<div class="analysis-grid">'+panel(m.length===1?metric+' por jogador':'Evolução de '+metric,trend(m,!faceitSource&&!rushfySource))+panel((faceitSource&&faceitSnapshot?.kind==='player')||rushfySource&&rushfyProfile?.kind!=='team'?'Rounds nas partidas do jogador':'Distribuição de Rounds',rounds(m))+'</div></div>';
+ else if(page==='Partidas'||page==='Campeonatos'||page==='Dashboard'&&tab===tabs[1])body=panel('Partidas',games(m));
+ else if(page==='Analytics'||page==='Dashboard'&&tab===tabs[2])body=panel(m.length===1?chooseTrendMetric(m,metric)+' por jogador':'Evolução por partida',trend(m,false));
+ else if(page==='Map Pool'||page==='Dashboard'&&tab===tabs[3])body=panel('Mapas jogados',pool(m))+'<br>'+panel(selectedMap?esc(selectedMap):'Partidas por mapa',games(selectedMap?m.filter(a=>a.map===selectedMap):m));
+ else if(page==='Benchmarks'||page==='Dashboard'&&tab===tabs[4])body=panel('Comparativo da Equipe',compare(m));
+ else if(page==='Jogadores')body=panel('Perfis no recorte',directory(m));
+ else if(page==='Avaliador')body=panel('Avaliação',empty('Nenhuma avaliação registrada.'));
+ else if(page==='Treinamento')body=panel('Próximas ações',empty('Nenhuma ação registrada.'));
+ else if(page==='Configurações')body=renderSettings();
+ else body=panel(page,empty('Disponível em uma etapa posterior.'));
+ $('screen').innerHTML=body;
+ if(page==='Demo Test')void import('./demo/index.js').then(module=>{
+  const section=$('demo-test');if(section)module.mount(section,playerRadar,icon);
+ }).catch(()=>{const section=$('demo-test');if(section)section.textContent='Reinicie o modo desenvolvedor para carregar o leitor de demos.'});
+ if(page==='Dashboard'&&(demoSource||analysisTabs.includes(tab))&&!faceitView){
+  const section=$('dashboard-analysis-tab');
+  const context={tab,matches:m,source:demoSource?'demo':rushfySource?'rushfy':faceitSource?'faceit':'local',
+   profile:(rushfySource?rushfyProfile?.name:faceitSource?faceitSnapshot?.name:'')||'',playerRadar,trend,rounds,pool,games,kpis,compare,dashboardRadar,dashboardRadarChart,matchOverviewCard,
+   onAvailability:names=>{
+    demoDashboardTabs=new Set(names);
+    if(!demoDashboardTabs.has(tab)){tab=tabs[0];render();return false}
+    drawDashboardTabs(demoDashboardTabs);return true;
+   }};
+  void import('./dashboard-analysis.js').then(module=>{if(section?.isConnected)module.mount(section,context)})
+   .catch(()=>{if(section?.isConnected)section.textContent='Não foi possível carregar a análise.'});
+ }
+ if(faceitView)void window.cs2Faceit?.ready();
+}
+function modal(title,content,variant=''){ $('dialog').className=variant; $('body').scrollTop=0; $('modalTitle').textContent=title;$('body').innerHTML=content;if(!$('dialog').open)$('dialog').showModal()}
+$('close').onclick=()=>$('dialog').close();
+$('bell').onclick=()=>modal('Notificações','<p>'+esc($('status').textContent||'Nenhuma notificação local.')+'</p>');
+
+$('dashboard-source').addEventListener('change',()=>{
+ document.querySelector('main').scrollTop=0;
+ $('league').value='';$('kind').value='';selectedMap='';hidden.clear();tab=tabs[0];
+ if(usingFaceit()&&faceitSnapshot||usingRushfy())$('period').value='0';
+ leagues();render();
+});
+$('faceit-pick').onclick=()=>{faceitPicking=true;render();$('faceit-query')?.focus()};
+window.addEventListener('cs2-faceit-imported',event=>{
+ const snapshot=event.detail;
+ faceitSnapshot=snapshot;faceitPicking=false;
+ let saved=true;
+ try{localStorage.setItem('cs2-faceit-snapshot',JSON.stringify(snapshot))}catch{saved=false}
+ page=nav[0];tab=tabs[0];hidden.clear();selectedMap='';
+ $('dashboard-source').value='faceit';$('period').value='0';$('league').value='';$('kind').value='';
+ metric=chooseTrendMetric(snapshot.matches,'Rating');
+ leagues();document.querySelector('main').scrollTop=0;render();
+ const count=snapshot.matches.length;
+ $('status').textContent=count+(count===1?' mapa importado':' mapas importados')+' da FACEIT.'+(snapshot.skipped?' Alguns registros estavam incompletos ou indisponíveis.':'')+(saved?'':' O armazenamento local falhou. Os registros estão disponíveis nesta sessão.');
+});
+
+for(const id of ['period','league','kind'])$(id).onchange=render;
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(playerModal&&['player-match','player-trend'].includes(t.id)){
+  if(t.id==='player-match')playerModal.selected=t.value||null;
+  else playerModal.metric=t.value;
+  playerProfile(playerModal.name);enhanceVisibleControls();$(t.id).focus({preventScroll:true});return;
+ }
+
+
+ const layoutKeys={'settings-sidebar-side':'side','settings-sidebar-align':'align','settings-density':'density'};
+ if(Object.hasOwn(layoutKeys,t.id)){
+  const key=layoutKeys[t.id];
+  if(!window.cs2Settings.setPreference(key,t.value)){
+   t.value=window.cs2Settings.getLayout()[key];
+   enhanceVisibleControls();
+   $('status').textContent='Não foi possível gravar a preferência de layout.';
+   return;
+  }
+  applyLayoutPreference();
+  return;
+ }
+ if(t.id==='settings-motion'||t.id==='settings-period'){
+  const key=t.id==='settings-motion'?'motion':'period',value=key==='motion'?t.checked:t.value;
+  if(!window.cs2Settings.setPreference(key,value)){
+   $('status').textContent='Não foi possível gravar a preferência.';
+   if(key==='motion')t.checked=window.cs2Settings.motion();else t.value=window.cs2Settings.period();
+   return;
+  }
+  if(key==='motion')applyMotionPreference();else $('period').value=value;
+  return;
+ }
+ if(t.id==='trend'){metric=t.value;render();$('trend').focus()}
+ if(t.id==='comparison'){compareMetric=t.value;render();$('comparison').focus()}
+
+});
+document.addEventListener('click',e=>{
+ if(e.target.closest('.cs2-menu,.menu-trigger,#bell'))return;
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.page){page=d.page;tab=tabs[0];selectedMap='';render()}
+ if(d.tab){tab=d.tab;selectedMap='';render()}
+ if(d.map){page=nav[0];tab='Mapas';selectedMap=d.map;render()}
+ if(d.series){hidden.has(d.series)?hidden.delete(d.series):hidden.add(d.series);render();[...document.querySelectorAll('[data-series]')].find(x=>x.dataset.series===d.series)?.focus()}
+
+
+ if(d.settingsTab&&window.cs2Settings?.selectTab(d.settingsTab)){render();$('settings-tab-'+d.settingsTab).focus();return}
+ if(b.hasAttribute('data-open-extension')){openExtensionWizard();return}
+ if(d.browserChoice){window.cs2Settings.chooseBrowser(d.browserChoice);openExtensionWizard(false);[...document.querySelectorAll('[data-browser-choice]')].find(item=>item.dataset.browserChoice===d.browserChoice)?.focus();return}
+ if(d.extensionStep){window.cs2Settings.changeStep(Number(d.extensionStep));openExtensionWizard(false);document.querySelector('.extension-dialog h3')?.setAttribute('tabindex','-1');document.querySelector('.extension-dialog h3')?.focus();return}
+ if(d.player)openPlayerProfile(d.player);
+ if(d.match){const m=source().find(x=>x.id===d.match);if(m)modal(m.map+' · '+m.opponent,'<p>'+esc(m.date+' · '+m.league+' · '+m.kind+' · '+m.won+' × '+m.lost)+'</p>'+players([m]))}
+});
+for(const [id,name] of [['bell','bell'],['close','x']]) $(id).innerHTML=icon(name); leagues();render();
+
+const desktop=window.__TAURI__?.core;
+function windowControl(action){
+ return desktop?.invoke('window_control',{action}).catch(()=>{$('status').textContent='O controle da janela está indisponível.'});
+}
+async function updateWindowControl(){
+ const max=Boolean(await windowControl('state')),button=$('windowMax');
+ const label=max?'Restaurar':'Maximizar';
+ button.title=label;button.setAttribute('aria-label',label);
+ button.innerHTML='<svg aria-hidden="true" viewBox="0 0 16 16" stroke="currentColor" fill="none">'+(max?'<path d="M5 5V3h8v8h-2"/><rect x="3" y="5" width="8" height="8"/>':'<rect x="3.5" y="3.5" width="9" height="9"/>')+'</svg>';
+}
+$('windowMin').onclick=()=>windowControl('minimize');
+$('windowMax').onclick=async()=>{await windowControl('toggle');await updateWindowControl()};
+$('windowClose').onclick=()=>windowControl('close');
+if(!desktop)document.querySelector('.window-actions').hidden=true;
+window.addEventListener('resize',updateWindowControl);
+void updateWindowControl();
+
+function directory(matches){
+ const list=people(matches);
+ if(!list.length)return empty('Nenhum jogador no recorte.');
+ return '<div class="player-directory">'+list.map(player=>'<button data-player="'+esc(player.name)+'">'+icon('user')+'<span><b>'+esc(player.name)+'</b><small>'+esc(player.role)+'</small></span></button>').join('')+'</div>';
+}
+
+let playerModal=null;
+function playerRadar(categories,{color='#e7bc85',legend='Participação nos resultados da equipe'}={}){
+ const known=categories.filter(category=>category.share!=null);
+ if(!known.length)return empty('Sem dados para o radar neste recorte.');
+ const angles=categories.map((_,i)=>2*Math.PI*i/categories.length-Math.PI/2);
+ const points=angles.map(angle=>[135+86*Math.cos(angle),101+69*Math.sin(angle)]);
+ const at=(i,percentage)=>[135+(points[i][0]-135)*percentage/100,101+(points[i][1]-101)*percentage/100];
+ const max=Math.min(100,Math.max(25,Math.ceil(Math.max(...known.map(category=>category.share))/25)*25));
+ const polygon=(values)=>values.map((value,i)=>at(i,100*value/max).join(',')).join(' ');
+ const grid=Array.from({length:4},(_,i)=>'<polygon points="'+polygon(points.map(()=>max*(i+1)/4))+'" fill="none" stroke="#b9aa9560"/>').join('');
+ const marks=categories.map((category,i)=>{
+   const [x,y]=points[i], angle=angles[i], tx=135+119*Math.cos(angle),ty=105+86*Math.sin(angle);
+   const dot=category.share==null?'':(()=>{const [dx,dy]=at(i,100*category.share/max);return '<circle cx="'+dx+'" cy="'+dy+'" r="4" fill="'+color+'"><title>'+esc(category.label)+' · '+fmt(category.share,1)+'%</title></circle>'})();
+   return '<line x1="135" y1="101" x2="'+x+'" y2="'+y+'" stroke="#b9aa9560"/><text x="'+tx+'" y="'+ty+'" text-anchor="middle" opacity="'+(category.share==null?.48:1)+'">'+esc(category.label)+'</text>'+dot;
+ }).join('');
+ const shape=known.length===categories.length?'<polygon points="'+polygon(categories.map(category=>category.share))+'" fill="'+color+'" fill-opacity=".20" stroke="'+color+'" stroke-width="2"/>':'';
+ const description=categories.map(category=>category.label+' '+(category.share==null?'indisponível':fmt(category.share,1)+'%')).join(', ');
+ return '<svg class="chart" viewBox="-36 0 342 196" role="img" aria-label="'+esc(description)+'">'+grid+shape+marks+'</svg><small>'+esc(legend)+' · escala de 0 a '+max+'%</small>';
+}
+function dashboardRadarChart(matches,name){
+ const stats=matches.flatMap(match=>match.stats.map(stat=>({stat,rounds:match.won+match.lost})));
+ const share=(label,value)=>{
+  const entries=stats.map(({stat,rounds})=>[stat.name,value(stat,rounds)]).filter(([,number])=>Number.isFinite(number));
+  const total=entries.reduce((sum,[,number])=>sum+number,0);
+  return {label,share:total?100*entries.reduce((sum,[player,number])=>sum+(player===name?number:0),0)/total:null};
+ };
+ const contribution=playerContributions(matches,name);
+ const categories=[share('Abates',stat=>stat.k),share('Dano',(stat,rounds)=>stat.damage??(stat.adr==null?null:stat.adr*rounds)),
+  ...contribution.map((entry,index)=>({...entry,label:['Abertura','Trocas','Clutch','Flashes'][index]}))];
+ const teamSize=new Set(stats.map(({stat})=>stat.name)).size;
+ if(teamSize===1){
+  const metrics=data(matches,name);
+  const kills=stats.reduce((total,{stat})=>total+stat.k,0),deaths=stats.reduce((total,{stat})=>total+stat.d,0);
+  const assistStats=stats.filter(({stat})=>Number.isFinite(stat.assists));
+  const assists=assistStats.reduce((total,{stat})=>total+stat.assists,0),coveredKills=assistStats.reduce((total,{stat})=>total+stat.k,0);
+  const solo=[{label:'Abates em K+D',share:kills+deaths?100*kills/(kills+deaths):null},
+   {label:'Assist. em K+A',share:assists+coveredKills?100*assists/(assists+coveredKills):null},
+   {label:'KAST',share:metrics.KAST},{label:'HS%',share:metrics['HS%']}];
+  return profileRadarSummary(solo,{color:'#94b8e2',legend:'Taxas individuais'});
+ }
+ return profileRadarSummary(categories,{color:'#94b8e2'});
+}
+function profileRadarSummary(categories,options){
+ return '<div class="profile-radar">'+playerRadar(categories,options)+'<dl>'+categories.map(entry=>'<div><dt>'+esc(entry.label)+'</dt><dd>'+ (entry.share==null?'—':fmt(entry.share,1)+'%')+'</dd></div>').join('')+'</dl></div>';
+}
+function dashboardRadar(matches){
+ const roster=people(matches);
+ if(!roster.length)return '';
+ const current=roster.find(player=>player.name===dashboardRadarPlayer)||roster[0];
+ const options=roster.map(player=>'<option '+(player===current?'selected ':'')+'value="'+esc(player.name)+'">'+esc(player.name)+'</option>').join('');
+ return '<section class="panel dashboard-radar"><div class="dashboard-radar-head"><h2>Perfil de desempenho</h2><select id="dashboard-radar-player" aria-label="Jogador do radar">'+options+'</select></div><div id="dashboard-radar-chart">'+dashboardRadarChart(matches,current.name)+'</div></section>';
+}
+function playerContributions(matches,name){
+ const playerStats=matches.flatMap(match=>match.stats.filter(stat=>stat.name===name));
+ return categorySpecs.map(spec=>{
+   const relevant=matches.filter(match=>match.stats.some(stat=>stat.name===name&&Number.isFinite(stat[spec.attempts])));
+   const mine=playerStats.filter(stat=>Number.isFinite(stat[spec.attempts]));
+   const success=mine.reduce((sum,stat)=>sum+stat[spec.won],0);
+   const attempts=mine.reduce((sum,stat)=>sum+stat[spec.attempts],0);
+   const all=relevant.reduce((sum,match)=>sum+match.stats.reduce((subtotal,stat)=>subtotal+(stat[spec.won]??0),0),0);
+   return {...spec,success,attempts,share:all?100*success/all:null,coverage:relevant.length};
+ });
+}
+
+function compareMatchMetrics(match,matches,name){
+ const others=matches.filter(other=>other.id!==match.id);
+ const current=data([match],name),baseline=data(others,name);
+ const comparable=keys.filter(key=>Number.isFinite(current[key])&&Number.isFinite(baseline[key]));
+ const track=(value,max,reference=false)=>'<div class="match-bar-track'+(reference?' reference':'')+'" aria-hidden="true"><i style="width:'+100*value/Math.max(max,.001)+'%"></i></div>';
+ if(!comparable.length){
+   const stat=match.stats.find(item=>item.name===name),max=Math.max(stat.k,stat.d,1);
+   return '<div class="match-comparison">'+[['Abates',stat.k],['Mortes',stat.d]].map(([label,value])=>'<div><div class="match-bar-label"><b>'+label+'</b><span>'+fmt(value,0)+'</span></div>'+track(value,max,label==='Mortes')+'</div>').join('')+'</div><small class="match-chart-note">Sem outras partidas com métricas comparáveis neste recorte.</small>';
+ }
+ return '<small class="match-chart-legend"><i></i> Esta partida <i></i> Outras partidas ('+others.length+')</small><div class="match-comparison">'+comparable.map(key=>{
+  const max=Math.max(current[key],baseline[key]);
+  return '<div><div class="match-bar-label"><b>'+key+'</b><span>'+show(current[key],key)+' / '+show(baseline[key],key)+'</span></div>'+track(current[key],max)+track(baseline[key],max,true)+'</div>';
+ }).join('')+'</div><small class="match-chart-note">Cada métrica tem sua própria escala.</small>';
+}
+
+
+function playerRoleForm(name,role){
+ return '<form id="player-role-form" class="player-note-form"><label>Função do jogador<input name="role" maxlength="30" placeholder="Ex.: Entry, IGL ou AWP" value="'+esc(role==='—'?'':role)+'"></label><button type="submit">Salvar função</button><output role="status"></output></form>';
+}
+function playerMatchMetricsForm(stat){
+ const canRate=!Number.isFinite(stat.rating)||stat.ratingManual;
+ const canKast=!(Number.isFinite(stat.kast)||Number.isFinite(stat.kastPercent))||stat.kastManual;
+ if(!canRate&&!canKast)return '';
+ const field=(label,key,value,max)=>'<label>'+label+'<input type="number" name="'+key+'" min="0"'+(max?' max="'+max+'"':'')+' step="0.01" placeholder="Indisponível" value="'+esc(value??'')+'"></label>';
+ return '<details class="player-match-note"><summary>Complementar Rating e KAST</summary><p>Use apenas valores conferidos para este jogador e mapa. Deixe o campo vazio para remover o valor manual.</p><form id="player-metrics-form" class="player-note-form">'+(canRate?field('Rating','rating',stat.rating,10):'')+(canKast?field('KAST (%)','kastPercent',stat.kastPercent,100):'')+'<button type="submit">Salvar métricas</button><output role="status"></output></form></details>';
+}
+document.addEventListener('submit',event=>{
+ const form=event.target;
+ if(!playerModal||!['player-role-form','player-metrics-form'].includes(form.id))return;
+ event.preventDefault();
+ const fields=new FormData(form),name=playerModal.name;
+ let saved=false;
+ if(form.id==='player-role-form'){
+  const role=String(fields.get('role')??'').trim();
+  saved=savePlayerNote(noteKey(null,name),{role});
+ }else{
+  const match=recut().find(item=>item.id===playerModal.selected);
+  if(!match)return;
+  const key=noteKey(match,name),edited={...playerNotes[key]};
+  for(const field of ['rating','kastPercent']){
+   if(!fields.has(field))continue;
+   const value=String(fields.get(field)).trim();
+   if(value==='')delete edited[field];
+   else edited[field]=Number(value);
+  }
+  saved=savePlayerNote(key,edited);
+ }
+ if(!saved){form.querySelector('output').textContent='Não foi possível salvar os dados neste dispositivo.';return}
+ render();playerProfile(name);
+ if(form.id==='player-metrics-form')document.querySelector('.player-match-note').open=true;
+ const updated=$(form.id);
+ if(updated){updated.querySelector('output').textContent='Salvo neste dispositivo.';updated.querySelector('button')?.focus({preventScroll:true})}
+});
+
+function profileMatchDetail(match,matches,name){
+ const stat=match.stats.find(item=>item.name===name);
+ const metrics=data([match],name);
+ const display=[...keys.map(key=>[key,show(metrics[key],key)]),['Abates',fmt(stat.k,0)],['Mortes',fmt(stat.d,0)],['Dano',fmt(stat.damage,0)],['Rounds KAST',fmt(stat.kast,0)],['Assistências',fmt(stat.assists,0)],['HS%',show(metrics['HS%'],'HS%')],['Impacto est.',fmt(metrics['Impacto est.'])],['Dano de utilidade',fmt(stat.utilityDamage,0)]];
+ const events=categorySpecs.filter(spec=>Number.isFinite(stat[spec.attempts])&&Number.isFinite(stat[spec.won])).map(spec=>'<small><b>'+spec.label+'</b> '+stat[spec.won]+' / '+stat[spec.attempts]+'</small>').join('');
+ return '<section class="profile-match-detail" aria-label="Estatísticas individuais da partida"><div class="profile-match-header"><h3>'+esc(match.map+' · '+match.opponent)+'</h3></div><p class="player-meta">'+esc(match.date+' · '+match.league+' · '+match.kind+' · '+match.won+' × '+match.lost)+'</p><div class="player-metrics">'+display.map(([key,value])=>'<div><small>'+key+'</small><strong>'+value+'</strong></div>').join('')+'</div>'+(events?'<div class="profile-match-events">'+events+'</div>':'<small>Este registro tem placar e estatísticas básicas. Os eventos individuais estão indisponíveis.</small>')+(stat.ratingManual||stat.kastManual?'<small>Rating ou KAST informado manualmente neste mapa.</small>':'')+'</section>'+playerMatchMetricsForm(stat)+'<div class="profile-graphs"><section class="profile-graph"><h3 class="profile-heading">Contribuição na partida</h3>'+playerRadar(playerContributions([match],name))+'</section><section class="profile-graph"><h3 class="profile-heading">Desempenho na partida</h3>'+compareMatchMetrics(match,matches,name)+'</section></div>';
+}
+function openPlayerProfile(name){
+ playerModal={name,selected:null,metric:'Rating'};
+ playerProfile(name);
+}
+$('dialog').addEventListener('close',()=>{playerModal=null});
+
+function playerProfile(name){
+ const scope=recut(), matches=scope.filter(match=>match.stats.some(stat=>stat.name===name));
+ const profile=people(matches).find(player=>player.name===name);
+ if(!profile)return;
+ const categories=playerContributions(matches,name);
+ const lead=categories.filter(category=>category.attempts>=20&&category.share!=null).sort((a,b)=>b.share-a.share);
+ const tied=lead.filter(category=>category.share===lead[0]?.share);
+ const summary=tied.length>1
+   ? 'Maior participação empatada em '+tied.map(category=>category.label).join(' e ')+' ('+fmt(tied[0].share,1)+'% dos resultados da equipe em cada categoria).'
+   : lead.length?'Maior participação em '+lead[0].label+' · '+fmt(lead[0].share,1)+'% '+lead[0].unit+' da equipe nos mapas em que '+name+' jogou.'
+   : 'Amostra insuficiente para apontar a maior contribuição em Opening, Trading, Clutch ou Flashes.';
+ const rounds=matches.reduce((sum,match)=>sum+match.won+match.lost,0);
+ const cards=categories.map(category=>{
+   if(!category.coverage)return '<article class="contribution"><h3>'+category.label+'</h3><strong>Indisponível</strong><small>O registro do mapa não inclui esses eventos.</small></article>';
+   const conversion=category.attempts?fmt(100*category.success/category.attempts,1)+'%':'—';
+   const detail=conversion+' de conversão';
+   return '<article class="contribution"><h3>'+category.label+'</h3><strong>'+detail+'</strong><small>'+category.success+' de '+category.attempts+' oportunidades · '+category.coverage+' mapas</small><div class="contribution-track" aria-hidden="true"><span style="width:'+(category.share??0)+'%"></span></div><small>'+ (category.share==null?'Participação sem referência':fmt(category.share,1)+'% dos resultados da equipe')+(category.attempts<20?' · amostra pequena':'')+'</small></article>';
+ }).join('');
+ const profileKeys=[...keys,...['Impact','Impacto est.','KPR','APR','HS%','Dano util./round'].filter(key=>profile[key]!=null)];
+ const metrics=profileKeys.map(key=>'<div><small>'+key+'</small><strong>'+show(profile[key],key)+'</strong></div>').join('');
+ const meta=esc(profile.role)+' · '+matches.length+' '+(matches.length===1?'mapa':'mapas')+' · '+rounds+' rounds';
+
+ const selected=matches.find(match=>match.id===playerModal.selected);
+ const profileContent='<p class="player-summary">'+esc(summary)+'</p><div class="player-metrics">'+metrics+'</div><div class="profile-graphs"><section class="profile-graph"><h3 class="profile-heading">Radar de contribuição</h3>'+playerRadar(categories)+'</section><section class="profile-graph"><h3 class="profile-heading">Evolução individual</h3>'+trend(matches,false,{key:playerModal.metric,selectId:'player-trend',name})+'</section></div><h3 class="profile-heading">Contribuição por situação</h3><div class="contributions">'+cards+'</div><small class="profile-caption">A participação é calculada nos mapas em que o jogador atuou. O destaque exige 20 oportunidades na categoria.</small>';
+
+ const matchOptions=byDate(matches).reverse().map(match=>{
+   const date=match.date.split('-').reverse().join('/');
+   return '<option value="'+esc(match.id)+'" '+(match.id===playerModal.selected?'selected':'')+'>'+esc(date+' · '+match.map+' · '+match.opponent)+'</option>';
+ }).join('');
+ const selection='<div class="profile-scope"><p class="player-meta">'+meta+'</p><div><label for="player-match">Partida</label><select id="player-match" aria-label="Partida do jogador"><option value="">Todas as partidas</option>'+matchOptions+'</select></div></div>';
+ modal(name,selection+(selected?profileMatchDetail(selected,matches,name):playerRoleForm(name,profile.role)+profileContent),'player-dialog');
+
+}
+function scrollWithInertia(){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0, viewport=null, goal=0, last=0;
+ function cancel(){cancelAnimationFrame(frame);frame=0;viewport=null;last=0}
+ function animate(time){
+   if(!viewport?.isConnected){cancel();return}
+   goal=Math.min(goal,viewport.scrollHeight-viewport.clientHeight);
+   const difference=goal-viewport.scrollTop;
+   if(Math.abs(difference)<1.5){viewport.scrollTop=goal;cancel();return}
+   const elapsed=last?Math.min(36,time-last):16;
+   last=time;
+   viewport.scrollTop+=Math.sign(difference)*Math.max(1,Math.abs(difference)*(1-Math.exp(-elapsed/76)));
+   frame=requestAnimationFrame(animate);
+ }
+ document.addEventListener('wheel',event=>{
+   if(reduced.matches||document.documentElement.hasAttribute('data-motion-off')||event.ctrlKey||event.metaKey||event.shiftKey||!event.cancelable||event.defaultPrevented||!event.deltaY||Math.abs(event.deltaX)>=Math.abs(event.deltaY))return;
+   if(event.deltaMode===0&&Math.abs(event.deltaY)<40){cancel();return}
+   if(!(event.target instanceof Element)||event.target.closest('input,select,textarea,.cs2-menu'))return;
+   const area=event.target.closest('#body,main,nav');
+   if(!area||area.scrollHeight<=area.clientHeight)return;
+   const distance=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?area.clientHeight:1);
+   const base=viewport===area&&Math.sign(goal-area.scrollTop)===Math.sign(distance)?goal:area.scrollTop;
+   const destination=Math.min(area.scrollHeight-area.clientHeight,Math.max(0,base+distance));
+   if(destination===area.scrollTop&&!frame)return;
+   event.preventDefault();
+   if(viewport!==area)cancel();
+   viewport=area;goal=destination;
+   if(!frame)frame=requestAnimationFrame(animate);
+ },{passive:false});
+ for(const event of ['pointerdown','keydown','visibilitychange'])document.addEventListener(event,cancel,true);
+ reduced.addEventListener('change',cancel);
+ $('dialog').addEventListener('close',cancel);
+}
+scrollWithInertia();
+
+const chevron='<svg class="menu-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const checkMark='<svg class="menu-check" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const controlsHelp={
+ period:'Filtra as partidas pela data. Todo o período inclui todos os registros.',
+ league:'Mostra apenas as partidas do campeonato selecionado.',
+ kind:'Filtra partidas oficiais, treinos (pracc) ou ambos.',
+ 'dashboard-source':'Escolhe entre partidas locais, dados FACEIT ou capturas da Rushfy.',
+ 'rushfy-profile':'Seleciona um perfil salvo no banco local da Rushfy.',
+ trend:'Troca a métrica do gráfico de evolução.',
+ 'settings-sidebar-side':'Move o menu recolhido para a borda esquerda ou direita.',
+ 'settings-sidebar-align':'Posiciona os atalhos no centro ou no topo da sidebar.',
+ 'settings-density':'Altera o espaçamento do Dashboard e das tabelas.',
+ 'settings-period':'Define o período usado ao abrir o Dashboard.',
+ 'player-match':'Escolha uma partida para ver as estatísticas individuais ou Todas as partidas para ver o consolidado.',
+ 'player-trend':'Escolhe a métrica do gráfico individual por partida.',
+ comparison:'Troca a métrica usada para comparar equipe e referência.',
+ bell:'Exibe avisos recentes da sessão.',
+ close:'Fecha este modal e volta à tela anterior.',
+ windowMin:'Minimiza o aplicativo.',
+ windowMax:'Alterna entre a janela maximizada e o tamanho anterior.',
+ windowClose:'Fecha o aplicativo.'
+};
+const metricHelp={
+ Rating:'Índice composto de desempenho. A origem e a versão do cálculo dependem dos dados importados.',
+ ADR:'Dano médio por round. Por exemplo, ADR 80 significa 80 pontos de dano por round disputado.',
+ 'K/D':'Total de abates dividido pelo total de mortes. Na tabela, vale para todo o recorte. No gráfico, cada ponto cobre somente o mapa ou a semana indicada.',
+ KAST:'Percentual de rounds com abate, assistência, sobrevivência ou morte trocada. Sem porcentagem fornecida ou eventos por round, o valor fica indisponível.',
+ Impact:'Índice de impacto fornecido pela fonte das estatísticas.',
+ 'Impacto est.':'Estimativa: 2,13 × abates por round + 0,42 × assistências por round − 0,41. Exige contagem de assistências. Não equivale ao Rating da FACEIT nem ao Impact oficial da HLTV.',
+ KPR:'Abates por round disputado.',APR:'Assistências por round com dados disponíveis.',
+ 'HS%':'Percentual de abates com headshot nos registros que incluem a contagem.',
+ 'Dano util./round':'Dano de utilidade por round com dados disponíveis.',
+ Flashes:'Flashes efetivas sobre o total de flashes registradas pela FACEIT.',
+ 'Últ. 5':'Rating nos últimos cinco registros do jogador. Verde indica 1,00 ou mais; vermelho, abaixo de 1,00.',
+ Partidas:'Conta os registros no recorte atual. Cada registro corresponde a um mapa.',
+ Opening:'Primeiros abates conquistados em relação às oportunidades de abertura.',
+ Trading:'Trocas concluídas em relação às oportunidades de troca.',
+ Clutch:'Clutches vencidos em relação às tentativas. A importação FACEIT usa as categorias 1v1 e 1v2 disponibilizadas.',
+ Utility:'Assistências de flash por 100 flashes registradas.',
+ 'Rounds KAST':'Quantidade de rounds que contaram no cálculo de KAST.'
+};
+let menuSequence=0,activeMenu=null,tooltipTarget=null,tooltipTimer=0;
+const enhancedSelects=new WeakMap();
+const tooltip=document.createElement('div');
+tooltip.id='cs2-tooltip';tooltip.className='cs2-tooltip';tooltip.popover='manual';tooltip.setAttribute('role','tooltip');document.body.append(tooltip);
+function hideTooltip(){
+ clearTimeout(tooltipTimer);
+ if(tooltip.matches(':popover-open'))tooltip.hidePopover();
+ if(tooltipAnchor?.getAttribute('aria-describedby')===tooltip.id)tooltipAnchor.removeAttribute('aria-describedby');
+ if(tooltipTarget?.hasAttribute('data-chart-bucket'))tooltipTarget.closest('svg')?.querySelector('.chart-guide-visible')?.classList.remove('chart-guide-visible');
+ tooltipTarget=null;tooltipAnchor=null;
+}
+function positionMenu(element,anchor,{align='start',matchWidth=false}={}){
+ const rect=anchor.getBoundingClientRect(), gap=6, edge=8;
+ element.style.maxHeight='';
+ if(matchWidth)element.style.minWidth=Math.min(innerWidth-edge*2,Math.max(140,rect.width))+'px';
+ const width=element.offsetWidth,height=element.offsetHeight;
+ const below=innerHeight-rect.bottom-gap-edge,above=rect.top-gap-edge;
+ const up=height>below&&above>below;
+ const heightLimit=Math.max(34,up?above:below);
+ element.style.maxHeight=heightLimit+'px';
+ const inset=align==='end'?rect.right-width:align==='center'?rect.left+(rect.width-width)/2:rect.left;
+ element.style.left=Math.max(edge,Math.min(inset,innerWidth-edge-width))+'px';
+ element.style.top=(up?Math.max(edge,rect.top-gap-Math.min(height,heightLimit)):rect.bottom+gap)+'px';
+}
+function positionOptionTooltip(element,anchor){
+ const rect=anchor.getBoundingClientRect(),width=element.offsetWidth,height=element.offsetHeight,gap=7,edge=8;
+ const preferred=rect.left-width-gap;
+ const alternate=rect.right+gap;
+ element.style.maxHeight='';
+ element.style.left=Math.max(edge,Math.min(preferred>=edge?preferred:alternate,innerWidth-width-edge))+'px';
+ element.style.top=Math.max(edge,Math.min(rect.top+(rect.height-height)/2,innerHeight-height-edge))+'px';
+}
+function tooltipContent(target){
+ if(!(target instanceof Element))return;
+ const owner=target.closest('[data-chart-point],[data-chart-bucket],[data-help],button,th,[role=switch]');
+ if(!owner||owner.closest('.cs2-menu'))return;
+ const chart=chartBucket(owner);
+ if(chart)return {owner:chart,chart:true,anchor:owner};
+ const metric=owner.matches('th')?metricHelp[owner.textContent.trim()]:null;
+ const tabHelp={'Visão Geral':'Resuma o desempenho da equipe no recorte atual.','Últimas Partidas':'Consulta o histórico de partidas e os placares.','Evolução':'Mostra como as métricas mudaram ao longo das partidas.','Mapas':'Filtra o histórico e o Rating por mapa.','Comparativo':'Compara o desempenho da equipe com a referência disponível.'};
+ const custom=owner.dataset.tab?tabHelp[owner.dataset.tab]:owner.hasAttribute('data-task')?'Marca ou desmarca a tarefa como concluída.':owner.hasAttribute('data-player')?'Abre o perfil individual sem sair desta tela.':owner.hasAttribute('data-player-match')?'Mostra as estatísticas do jogador nesta partida.':null;
+ const message=owner.dataset.help||controlsHelp[owner.id]||metric||custom||owner.getAttribute('title');
+ if(message)return {owner,message};
+}
+
+function chartBucket(target){
+ const point=target instanceof Element?target.closest('[data-chart-point],[data-chart-bucket]'):null;
+ if(!point)return null;
+ if(point.hasAttribute('data-chart-bucket'))return point;
+ return point.closest('svg').querySelector('[data-chart-bucket="'+point.dataset.chartIndex+'"]');
+}
+function renderChartTooltip(bucket){
+ const svg=bucket.closest('svg'),index=bucket.dataset.chartBucket;
+ const points=[...svg.querySelectorAll('[data-chart-index="'+index+'"]')];
+ tooltip.innerHTML='<strong class="chart-tip-metric"></strong><small class="chart-tip-date"></small><div class="chart-tip-grid"></div>';
+ tooltip.querySelector('.chart-tip-metric').textContent=bucket.dataset.chartMetric;
+ tooltip.querySelector('.chart-tip-date').textContent=bucket.dataset.chartContext;
+ const grid=tooltip.querySelector('.chart-tip-grid');
+ function cell(text,className=''){
+  const element=document.createElement('span');element.textContent=text;element.className=className;return element;
+ }
+ grid.append(cell('Jogador','chart-tip-header'),cell(bucket.dataset.chartScope,'chart-tip-header'),cell('No recorte','chart-tip-header'));
+ for(const point of points){
+  const player=cell(point.dataset.chartPoint,'chart-tip-player'),swatch=document.createElement('i');
+  swatch.className='chart-tip-swatch';swatch.style.backgroundColor=point.dataset.chartColor;swatch.setAttribute('aria-hidden','true');
+  player.prepend(swatch);
+  grid.append(player,cell(point.dataset.chartValue,'chart-tip-current'),cell(point.dataset.chartTotal,'chart-tip-total'));
+ }
+ svg.querySelector('[data-chart-guide="'+index+'"]')?.classList.add('chart-guide-visible');
+}
+let tooltipAnchor=null;
+function queueTooltip(target){
+ const entry=tooltipContent(target);
+ if(!entry||entry.owner===tooltipTarget)return;
+ hideTooltip();
+ if(activeMenu||entry.owner.matches(':disabled'))return;
+ tooltipTarget=entry.owner;tooltipAnchor=entry.anchor||entry.owner;
+ tooltipTimer=setTimeout(()=>{
+  if(!entry.owner.isConnected||!entry.owner.getClientRects().length){hideTooltip();return}
+  tooltip.classList.toggle('chart-tip',Boolean(entry.chart));
+  if(entry.chart)renderChartTooltip(entry.owner);else tooltip.textContent=entry.message;
+  if(!tooltipAnchor.hasAttribute('aria-describedby'))tooltipAnchor.setAttribute('aria-describedby',tooltip.id);
+  tooltip.showPopover();
+  if(entry.chart)positionMenu(tooltip,tooltipAnchor,{align:'center'});else positionOptionTooltip(tooltip,entry.owner);
+ },entry.chart?25:350);
+}
+for(const event of ['pointerover','focusin'])document.addEventListener(event,e=>queueTooltip(e.target));
+for(const event of ['pointerout','focusout'])document.addEventListener(event,e=>{
+ if(!tooltipTarget)return;
+ const bucket=chartBucket(e.target);
+ if(bucket===tooltipTarget){if(chartBucket(e.relatedTarget)!==bucket)hideTooltip();return}
+ if(tooltipTarget.contains(e.target)&&!tooltipTarget.contains(e.relatedTarget))hideTooltip();
+});
+function closeMenu(restore=false){
+ if(!activeMenu)return;
+ const menu=activeMenu;activeMenu=null;
+ if(menu.popup.matches(':popover-open'))menu.popup.hidePopover();
+ menu.trigger.setAttribute('aria-expanded','false');
+ if(restore&&menu.trigger.isConnected)menu.trigger.focus({preventScroll:true});
+}
+function openMenu(trigger,popup,align='start',matchWidth=false){
+ if(activeMenu?.trigger===trigger){closeMenu();return false}
+ closeMenu();hideTooltip();
+ trigger.setAttribute('aria-expanded','true');
+ popup.showPopover();
+ activeMenu={trigger,popup,align,matchWidth};
+ positionMenu(popup,trigger,{align,matchWidth});
+ return true;
+}
+function connectPopover(popup,trigger){
+ popup.addEventListener('toggle',()=>{
+  if(!popup.matches(':popover-open')){
+   trigger.setAttribute('aria-expanded','false');
+   if(activeMenu?.popup===popup)activeMenu=null;
+  }
+ });
+}
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+  if(activeMenu){event.preventDefault();event.stopPropagation();closeMenu(true)}
+  else hideTooltip();
+ }else if(event.key==='Tab'&&activeMenu){closeMenu(true)}
+},true);
+document.addEventListener('scroll',event=>{
+ hideTooltip();
+ if(activeMenu&&!activeMenu.popup.contains(event.target))positionMenu(activeMenu.popup,activeMenu.trigger,activeMenu);
+},true);
+window.addEventListener('resize',()=>{hideTooltip();if(activeMenu)positionMenu(activeMenu.popup,activeMenu.trigger,activeMenu)});
+$('dialog').addEventListener('close',()=>{hideTooltip();closeMenu()});
+function enhanceSelect(source){
+ if(enhancedSelects.has(source)||source.multiple||!source.id||!controlsHelp[source.id])return;
+ const shell=document.createElement('span');shell.className='menu-shell';
+ shell.dataset.control=source.id;
+ const trigger=document.createElement('button');trigger.type='button';trigger.className='menu-trigger';
+ trigger.innerHTML='<span class="menu-value"></span>'+chevron;
+ trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+ trigger.dataset.help=controlsHelp[source.id];
+ const popup=document.createElement('div');
+ popup.id='cs2-list-'+(++menuSequence);popup.className='cs2-menu';popup.popover='auto';popup.setAttribute('role','listbox');
+ const label=source.getAttribute('aria-label')||'Opções';
+ popup.setAttribute('aria-label',label);trigger.setAttribute('aria-controls',popup.id);
+ source.after(shell);shell.append(trigger,popup);
+ source.classList.add('cs2-select');source.tabIndex=-1;source.setAttribute('aria-hidden','true');
+ function refresh(){
+  const value=trigger.querySelector('.menu-value'),next=source.selectedOptions[0]?.textContent||label;
+  if(value.textContent!==next)value.textContent=next;
+  trigger.setAttribute('aria-label',label+': '+(source.selectedOptions[0]?.textContent||''));
+  trigger.disabled=source.disabled;
+ }
+ enhancedSelects.set(source,refresh);
+ source.addEventListener('focus',()=>trigger.focus({preventScroll:true}));
+ source.addEventListener('change',refresh);
+ function activate(expandIndex){
+  popup.replaceChildren(...Array.from(source.options,option=>{
+   const item=document.createElement('button');
+   item.type='button';item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.selected));item.disabled=option.disabled;item.tabIndex=-1;
+   item.append(document.createTextNode(option.textContent));item.insertAdjacentHTML('beforeend',checkMark);
+   item.onclick=()=>{
+    const changed=source.selectedIndex!==option.index;
+    source.selectedIndex=option.index;refresh();closeMenu(true);
+    if(changed)source.dispatchEvent(new Event('change',{bubbles:true}));
+   };
+   return item;
+  }));
+  if(!openMenu(trigger,popup,'start',true))return;
+  const items=[...popup.querySelectorAll('button:not(:disabled)')];
+  const selected=items.find(item=>item.getAttribute('aria-selected')==='true');
+  (expandIndex==='last'?items.at(-1):selected||items[0])?.focus({preventScroll:true});
+ }
+ trigger.onclick=()=>activate();
+ trigger.onkeydown=event=>{
+  if(!['ArrowDown','ArrowUp'].includes(event.key))return;
+  event.preventDefault();activate(event.key==='ArrowUp'?'last':undefined);
+ };
+ popup.onkeydown=event=>{
+  if(!['ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
+  event.preventDefault();
+  const items=[...popup.querySelectorAll('button:not(:disabled)')],index=items.indexOf(document.activeElement);
+  const next=event.key==='Home'?0:event.key==='End'?items.length-1:event.key==='ArrowDown'?Math.min(items.length-1,index+1):Math.max(0,index-1);
+  items[next]?.focus();
+ };
+ connectPopover(popup,trigger);refresh();
+}
+const bell=$('bell');
+bell.insertAdjacentHTML('beforeend',chevron);
+const notifications=document.createElement('section');
+notifications.id='cs2-notifications';notifications.className='cs2-menu notification-menu';notifications.popover='auto';notifications.setAttribute('aria-labelledby','cs2-notifications-title');
+bell.after(notifications);
+bell.setAttribute('aria-expanded','false');bell.setAttribute('aria-controls',notifications.id);
+bell.onclick=()=>{
+ notifications.innerHTML='<h2 id="cs2-notifications-title">Notificações</h2><p></p>';
+ notifications.querySelector('p').textContent=$('status').textContent||'Nenhuma notificação nesta sessão.';
+ openMenu(bell,notifications,'end');
+};
+connectPopover(notifications,bell);
+function enhanceVisibleControls(){
+ if(activeMenu&&!activeMenu.trigger.isConnected)closeMenu();
+ document.querySelectorAll('select[id]').forEach(source=>{
+  enhanceSelect(source);
+  enhancedSelects.get(source)?.();
+ });
+ const labels=document.querySelectorAll('th,.kpis .label,.kpis small:first-child,.player-metrics small,.contribution h3');
+ for(const node of labels){
+  const name=node.textContent.trim();
+  const help=metricHelp[name==='Dano/round (ADR)'?'ADR':name]||(name.startsWith('Últimos mapas · ')?'Até cinco mapas, do mais antigo ao mais recente. Cada número é o valor de '+name.slice('Últimos mapas · '.length)+' naquele mapa.':null);
+  if(help&&!node.dataset.help){node.dataset.help=help;node.tabIndex=0;node.classList.add('metric-help')}
+ }
+ const navigationHelp={Dashboard:'Abre a visão geral de desempenho da equipe.',Jogadores:'Lista os jogadores com acesso ao perfil individual.',Avaliador:'Mostra os achados de avaliação disponíveis.',Treinamento:'Abre as tarefas de preparação e revisão.','Demo Test':'Abre a biblioteca de demos e o replay 2D.',Configurações:'Mostra as informações de armazenamento local.'};
+ document.querySelectorAll('nav button[title]').forEach(node=>{node.dataset.help=navigationHelp[node.dataset.page]||node.title;node.removeAttribute('title')});
+}
+let preferenceFrame=0;
+const uiObserver=new MutationObserver(records=>{
+ if(!records.some(record=>record.addedNodes.length||record.removedNodes.length))return;
+ if(!preferenceFrame)preferenceFrame=requestAnimationFrame(()=>{preferenceFrame=0;enhanceVisibleControls()});
+});
+for(const root of [$('screen'),$('nav'),$('body'),$('league')])uiObserver.observe(root,{subtree:true,childList:true});
+enhanceVisibleControls();
+
+
+document.addEventListener('keydown',event=>{
+ const point=event.target instanceof Element?event.target.closest('[data-chart-point]'):null;
+ if(!point||!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;
+ const dots=[...point.closest('svg').querySelectorAll('[data-chart-point]')];
+ const points=[...new Map(dots.map(dot=>[Number(dot.dataset.chartIndex),dot]))].sort(([a],[b])=>a-b).map(([,dot])=>dot);
+ const index=points.findIndex(dot=>dot.dataset.chartIndex===point.dataset.chartIndex);
+ const next=event.key==='Home'?0:event.key==='End'?points.length-1:Math.max(0,Math.min(index+(event.key==='ArrowRight'?1:-1),points.length-1));
+ event.preventDefault();
+ point.setAttribute('tabindex','-1');points[next].setAttribute('tabindex','0');points[next].focus();
+});
+
+function openExtensionWizard(reset=true){
+ if(!window.cs2Settings)return;
+ if(reset)window.cs2Settings.begin();
+ modal('Integração com o navegador',window.cs2Settings.wizard(),'extension-dialog');
+ void loadRushfyPairing();
+}
+function renderSettings(){
+ return window.cs2Settings?.render({icon,localCount:local.length,mode:window.__TAURI__?'Aplicativo desktop':'Prévia no navegador'})||empty('Carregando configurações.');
+}
+function applyLayoutPreference(){
+ const layout=window.cs2Settings.getLayout();
+ document.documentElement.dataset.sidebarSide=layout.side;
+ document.documentElement.dataset.sidebarAlign=layout.align;
+ document.documentElement.dataset.density=layout.density;
+}
+function applyMotionPreference(){
+ document.documentElement.toggleAttribute('data-motion-off',window.cs2Settings?.motion()===false);
+}
+window.addEventListener('cs2-settings-ready',()=>{
+ $('period').value=window.cs2Settings.period();
+ applyMotionPreference();
+ applyLayoutPreference();
+ render();
+});
+const extensionButton=$('extension-open');
+extensionButton.addEventListener('click',()=>openExtensionWizard());
+document.addEventListener('keydown',event=>{
+ if(!(event.target instanceof Element)||!event.target.matches('[data-settings-tab]'))return;
+ const next=window.cs2Settings?.tabForKey(event.key);
+ if(!next)return;
+ event.preventDefault();
+ window.cs2Settings.selectTab(next);render();$('settings-tab-'+next).focus();
+});
+function usingRushfy(){return page==='Dashboard'&&$('dashboard-source').value==='rushfy'}
+async function browseRushfy(id){
+ const request=++rushfyRequest;
+ rushfyProfileId=id;
+ if(!id){rushfyMatches=[];return}
+ try{
+  const records=await window.__TAURI__.core.invoke('rushfy_records',{id});
+  if(request===rushfyRequest)rushfyMatches=records;
+ }catch{
+  if(request===rushfyRequest){rushfyMatches=[];$('status').textContent='Não foi possível carregar os mapas da Rushfy.'}
+ }
+}
+function refreshRushfyOptions(){
+ const select=$('rushfy-profile');
+ select.replaceChildren(...(rushfyProfiles.length?rushfyProfiles.map(profile=>new Option(profile.name,profile.id)):[new Option('Nenhum perfil capturado','')]));
+ select.value=rushfyProfileId;select.disabled=!rushfyProfiles.length;
+}
+async function pollRushfy(){
+ if(!window.__TAURI__?.core||rushfyLoading)return;
+ rushfyLoading=true;
+ try{
+  const catalog=await window.__TAURI__.core.invoke('rushfy_catalog');
+  if(rushfyRevision===catalog.revision)return;
+  const isNew=rushfyRevision!==null;
+  rushfyRevision=catalog.revision; rushfyProfiles=catalog.profiles;
+  const target=(isNew?catalog.latest:null)||rushfyProfileId||rushfyProfiles[0]?.id||'';
+  await browseRushfy(target);refreshRushfyOptions();
+  if(isNew){
+   if(!$('dialog').open){
+    page=nav[0];tab=tabs[0];$('dashboard-source').value='rushfy';$('period').value='0';$('league').value='';$('kind').value='';
+    $('status').textContent='Captura Rushfy salva no banco local.';
+    leagues();document.querySelector('main').scrollTop=0;render();
+   }else{
+    $('status').textContent='Captura Rushfy salva no banco local.';
+   }
+  }else if(usingRushfy()){leagues();render()}
+ }catch{}finally{rushfyLoading=false}
+}
+$('rushfy-profile').addEventListener('change',async event=>{
+ const id=event.target.value;
+ await browseRushfy(id);
+ if(rushfyProfileId!==id||!usingRushfy())return;
+ $('league').value='';leagues();tab=tabs[0];render();
+});
+async function loadRushfyPairing(){
+ const input=$('rushfy-pair-code');
+ if(!input)return;
+ try{
+  const result=await window.__TAURI__.core.invoke('rushfy_pairing');
+  if(!input.isConnected)return;
+  input.value=result.code||'';
+  const copy=$('rushfy-copy-code');
+  if(copy)copy.disabled=!result.online;
+  $('rushfy-pair-status').textContent=result.online?'Válido enquanto esta sessão do Tactix estiver aberta.':'A porta local da extensão está ocupada. Confira se há outra janela do Tactix.';
+ }catch{if(input.isConnected)$('rushfy-pair-status').textContent='Abra o aplicativo desktop para obter o código.'}
+}
+document.addEventListener('click',async event=>{
+ if(!event.target.closest('#rushfy-copy-code'))return;
+ const input=$('rushfy-pair-code');
+ if(!input?.value)return;
+ try{await navigator.clipboard.writeText(input.value);$('rushfy-pair-status').textContent='Código copiado.'}
+ catch{input.focus();input.select();$('rushfy-pair-status').textContent='Código selecionado. Pressione Ctrl+C para copiar.'}
+});
+void pollRushfy();
+setInterval(pollRushfy,1800);
+
+
+document.addEventListener('selectstart',event=>{
+ const target=event.target;
+ if(target instanceof Element&&!target.closest('input,textarea,[contenteditable="true"]'))event.preventDefault();
+});
+function extensionInstallMessage(message){
+ const status=$('rushfy-install-status');
+ if(status)status.textContent=message;
+}
+document.addEventListener('pointerdown',event=>{
+ if(event.button!==0||!(event.target instanceof Element)||!event.target.closest('#rushfy-drag-folder'))return;
+ event.preventDefault();
+ if(!window.__TAURI__?.core){extensionInstallMessage('Abra o Tactix desktop para arrastar a extensão.');return}
+ window.__TAURI__.core.invoke('rushfy_extension_drag').catch(error=>extensionInstallMessage(String(error)));
+});
+document.addEventListener('click',async event=>{
+ if(!(event.target instanceof Element))return;
+ const address=event.target.closest('[data-extension-address]')?.dataset.extensionAddress;
+ if(address){
+  try{await navigator.clipboard.writeText(address);extensionInstallMessage('Endereço copiado: '+address)}
+  catch{extensionInstallMessage('Digite este endereço no navegador: '+address)}
+ }else if(event.target.closest('#rushfy-open-folder')){
+  if(!window.__TAURI__?.core){extensionInstallMessage('Abra o Tactix desktop para acessar a pasta.');return}
+  try{await window.__TAURI__.core.invoke('rushfy_extension_open_folder')}
+  catch(error){extensionInstallMessage(String(error))}
+ }
+});
+</script></html>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,12 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2026-12-10",
+    "notes": [
+      "Dashboard com fontes FACEIT, Rushfy e demos locais, e abas que acompanham os dados disponíveis.",
+      "Biblioteca de demos de CS2 com estatísticas, análise de economia e Replay 2D.",
+      "Replay com trajetórias de granadas, eventos clicáveis, equipamento e feed de eliminações.",
+      "Consulta periódica de atualizações, histórico de versões e instalação silenciosa sob demanda."
+    ]
+  }
+]

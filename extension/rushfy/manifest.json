@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Tactix — Rushfy",
+  "version": "0.1.2",
+  "description": "Importa mapas de perfis e placares visíveis da Rushfy para o Tactix.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:14319/*"
+  ],
+  "action": {
+    "default_title": "Capturar dados da Rushfy",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "64": "tactix.png"
+    }
+  },
+  "icons": {
+    "64": "tactix.png"
+  }
+}
