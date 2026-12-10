@@ -1,0 +1,37 @@
+name: Publicar instalador Windows
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Validar a tag
+        shell: pwsh
+        run: |
+          $version = (Get-Content tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw 'A tag precisa coincidir com a versão do Tactix.'
+          }
+      - run: npm ci
+      - run: npm run release:windows
+      - name: Publicar instalador e manifesto
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $folder = "release/$version"
+          gh release create $env:GITHUB_REF_NAME "$folder/Tactix-Windows-x64-setup.exe" "$folder/latest.json" --verify-tag --latest --title "Tactix $version" --notes-file "$folder/patch-notes.md"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
