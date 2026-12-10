@@ -134,14 +134,14 @@ function showRecord(record,target='stats'){
  container?.querySelector('.demo-back')?.focus({preventScroll:true});
 }
 
-async function openRecord(id){
+async function openRecord(id,target='stats'){
  if(busy)return;
  busy=true;message='Abrindo análise…';render();
  try{
   const response=await demoFetch('/__demo-library/'+id);
   const data=await response.json();
   if(!response.ok)throw Error(data.error);
-  showRecord(data);
+  showRecord(data,target);
  }catch(error){demo=null;message=error.message}
  finally{busy=false;if(!demo)render()}
 }
@@ -163,7 +163,7 @@ async function load(file){
  }
 }
 
-export function mount(element,renderRadar,renderIcon){
+export function mount(element,renderRadar,renderIcon,{file,replay=false}={}){
  container=element;
  radar=renderRadar;
  icon=renderIcon;
@@ -207,8 +207,15 @@ export function mount(element,renderRadar,renderIcon){
   event.preventDefault();element.classList.remove('demo-dropping');
   if(!demo&&event.dataTransfer.files[0])void load(event.dataTransfer.files[0]);
  };
+ if(replay&&demo)view='replay';
  render();
- if(!demo)void refreshLibrary();
+ if(file)void load(file);
+ else if(!demo)void refreshLibrary().then(()=>{
+  if(replay&&element.isConnected){
+   const record=records.find(item=>item.replayReady);
+   if(record)void openRecord(record.id,'replay');
+  }
+ });
 }
 import {demoFetch,loadDemoAvatars} from './transport.js';
 

@@ -1,6 +1,6 @@
 
 (() => {
- const root=()=>document.querySelector('#faceit-workspace');
+ const root=()=>document.querySelector('#dialog[open] #faceit-workspace')||document.querySelector('#screen #faceit-workspace');
  const escape=value=>String(value??'').replace(/[&<>"']/g,character=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
  const invoke=(command,args)=>window.__TAURI__?.core?.invoke(command,args)??Promise.reject('Abra o aplicativo desktop para consultar a FACEIT.');
  const attributes=[['Matches','Partidas'],['Wins','Vitórias'],['Win Rate %','Taxa de vitória','%'],['Average K/D Ratio','K/D médio'],['Average ADR','ADR médio'],['Average Headshots %','Headshots','%']];
@@ -99,6 +99,8 @@
   if(busy||!result||result.type!=='detail')return;
   const id=result.kind==='player'?result.profile.player_id:result.profile.team_id;
   if(!id)return;
+  const enrollment=Boolean(root()?.closest('.player-enrollment'));
+  if(enrollment&&result.kind!=='player')return;
   const current=++revision;
   busy=true;message='Importando partidas e mapas da FACEIT…';redraw();
   try{
@@ -107,7 +109,7 @@
    const imported=normalizeFaceitImport(payload);
    if(!imported.matches.length){message='Nenhum mapa retornou placar e estatísticas utilizáveis para esta seleção.';return}
    message='';
-   window.dispatchEvent(new CustomEvent('cs2-faceit-imported',{detail:imported}));
+   window.dispatchEvent(new CustomEvent('cs2-faceit-imported',{detail:{...imported,enrollment,profileId:id}}));
   }catch(error){if(current===revision)message=typeof error==='string'?error:'Não foi possível importar as partidas.'}
   finally{if(current===revision){busy=false;redraw()}}
  }
@@ -175,6 +177,9 @@
    event.preventDefault();if(busy)return;
    query=new FormData(form).get('query').trim();if(!query)return;
    if(window.__TAURI__&&!hasKey){keyForm=true;message='Adicione uma chave antes de pesquisar.';redraw('#faceit-key');return}
+   if(root()?.closest('.player-enrollment')&&!/^(?:https?:\/\/)?(?:www\.)?faceit\.com\/(?:[a-z-]+\/)?players\/[^/?#]+/i.test(query)){
+    message='Cole o link do perfil de um jogador FACEIT.';redraw('#faceit-query');return;
+   }
    result=null;previous=[];void run('faceit_search',{query,kind});
   }else if(form.id==='faceit-key-form'){
    event.preventDefault();
@@ -188,7 +193,7 @@
   if(!button)return;
   const d=button.dataset;
   if(button.hasAttribute('data-faceit-import')){void importSelected();return}
-  if(d.faceitMode){kind=d.faceitMode;redraw('[data-faceit-mode="'+kind+'"]')}
+  if(d.faceitMode&&!root()?.closest('.player-enrollment')){kind=d.faceitMode;redraw('[data-faceit-mode="'+kind+'"]')}
   if(button.hasAttribute('data-faceit-config')){keyForm=!keyForm;redraw(keyForm?'#faceit-key':'[data-faceit-config]')}
   if(button.hasAttribute('data-faceit-forget')){
    try{await invoke('faceit_set_key',{key:null});revision++;hasKey=false;busy=false;result=null;previous=[];message='Chave removida.';redraw('#faceit-key')}
@@ -197,7 +202,8 @@
   if(d.faceitId&&!busy){previous.push(result);void run('faceit_detail',{kind:d.faceitKind,id:d.faceitId})}
   if(button.hasAttribute('data-faceit-back')&&previous.length){result=previous.pop();message='';redraw()}
  });
- window.cs2Faceit={render,ready};
+ function startPlayer(){revision++;kind='player';query='';result=null;previous=[];busy=false;message=''}
+ window.cs2Faceit={render,ready,startPlayer};
 })();
 
 

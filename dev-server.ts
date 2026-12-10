@@ -16,6 +16,7 @@ const assets = new Map([
   ['/demo/transport.js', 'text/javascript; charset=utf-8'],
   ['/dashboard-analysis.js', 'text/javascript; charset=utf-8'],
   ['/demo/replay.js', 'text/javascript; charset=utf-8'],
+  ['/demo/annotations.js', 'text/javascript; charset=utf-8'],
   ['/PulsoIcon-LICENSE.txt', 'text/plain; charset=utf-8'],
 ]);
 const watched = [...assets.keys()].filter(name=>!name.endsWith('.txt'));
@@ -130,8 +131,8 @@ async function respond(request:Request){
             (Boolean(replay?.coordinates)||result.players?.some((player:{d:number})=>player.d>0))};
           return Response.json({id:row.id,filename:row.filename,result,replayReady,capabilities},{headers});
         }
-        const records=db.query('SELECT id,filename,map,rounds,score,imported_at FROM demos ORDER BY imported_at DESC,id').all();
-        return Response.json(records,{headers});
+        const records=db.query<{replayReady:number},[]>('SELECT id,filename,map,rounds,score,imported_at, EXISTS(SELECT 1 FROM demo_replay_rounds WHERE demo_id=demos.id) AS replayReady FROM demos ORDER BY imported_at DESC,id').all();
+        return Response.json(records.map(({replayReady,...record})=>({...record,replayReady:Boolean(replayReady)})),{headers});
       }catch(error){
         console.error('Biblioteca de demos:',error);
         return Response.json({error:'Não foi possível abrir a biblioteca de demos.'},{status:500,headers});

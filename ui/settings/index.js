@@ -14,15 +14,37 @@
  let prefs=safeLoad(),tab='interface',browser='chromium',step=1;
  const native=window.__TAURI__?.core;
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- let version='',installed=false,report=null,history=[],checking=false,installing=false,checked=false,selectedVersion='',updateStatus='';
+ let version='',installed=false,report=null,history=[],checking=false,installing=false,checked=false,updateStatus='',displayedHistory=null;
  function notifyUpdates(){
   const panel=document.getElementById('tactix-updates');
-  if(panel)panel.innerHTML=updateMarkup();
+  if(panel){
+   const historyList=panel.querySelector('.update-history');
+   const open=new Set([...panel.querySelectorAll('details[open]')].map(row=>row.dataset.version));
+   const fresh=document.createElement('div');
+   fresh.innerHTML=updateMarkup();
+   const current=panel.querySelector('.update-current');
+   if(current&&current.outerHTML!==fresh.firstElementChild.outerHTML){
+    const active=document.activeElement;
+    const focused=active?.hasAttribute('data-update-check')?'[data-update-check]':
+     active?.hasAttribute('data-update-install')?'[data-update-install]':null;
+    current.replaceWith(fresh.firstElementChild);
+    if(focused)panel.querySelector(focused)?.focus({preventScroll:true});
+   }else fresh.firstElementChild.remove();
+   if(!historyList||displayedHistory!==JSON.stringify(history)){
+    const replacement=fresh.querySelector('.update-history');
+    if(replacement){
+     replacement.querySelectorAll('details').forEach(row=>row.open=open.has(row.dataset.version));
+     if(historyList)historyList.replaceWith(replacement);
+     else panel.append(replacement);
+    }
+   }
+   displayedHistory=JSON.stringify(history);
+  }
   document.documentElement.toggleAttribute('data-update-available',Boolean(report?.available));
  }
- async function checkUpdates(){
+ async function checkUpdates(manual=false){
   if(!native||checking||installing)return;
-  checking=true;updateStatus='Consultando a release…';notifyUpdates();
+  checking=true;if(manual){updateStatus='Consultando a release…';notifyUpdates()}
   try{
    report=await native.invoke('check_update');
    version=report.current;history=report.history;checked=true;
@@ -37,15 +59,15 @@
   catch(error){updateStatus=String(error);installing=false;notifyUpdates()}
  }
  function updateMarkup(){
-  const release=history.find(entry=>entry.version===selectedVersion)||history[0];
-  return '<div class="update-heading"><div><h2>Atualização</h2><p>Versão instalada <strong>'+esc(version||'—')+'</strong></p></div>'+
-   '<div class="update-actions"><button type="button" data-update-check '+(!native||checking||installing?'disabled':'')+'>Verificar atualização</button>'+
-   (installed&&report?.available?'<button type="button" class="primary" data-update-install '+(checking||installing?'disabled':'')+'>Atualizar</button>':'')+'</div></div>'+
-   '<p class="update-status" role="status">'+esc(updateStatus||(!native?'Consulta disponível no aplicativo desktop.':checked?'':'Consulta periódica a cada 2 minutos.'))+'</p>'+
-   (release?'<div class="update-history"><label>Histórico de versões<select id="tactix-release-history">'+history.map(entry=>'<option value="'+esc(entry.version)+'" '+(entry===release?'selected':'')+'>v'+esc(entry.version)+'</option>').join('')+
-    '</select></label><article><h3>Notas da versão '+esc(release.version)+'</h3><time>'+esc(release.date)+'</time>'+
-    '<ul>'+release.notes.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul></article></div>':'');
+  return '<div class="update-current"><div class="update-heading"><div><h2>Versão '+esc(version||'—')+'</h2><p>Consulta a cada 10 segundos. O download começa ao clicar em Atualizar.</p></div>'+
+   '<div class="update-actions"><button class="work-action" type="button" data-update-check '+(!native||checking||installing?'disabled':'')+'>Verificar atualização</button>'+
+   (installed&&report?.available?'<button type="button" class="work-action" data-update-install '+(checking||installing?'disabled':'')+'>Atualizar</button>':'')+'</div></div>'+
+   '<p class="update-status" role="status">'+esc(updateStatus||(!native?'Consulta disponível no aplicativo desktop.':checked?'':'Aguardando consulta.'))+'</p></div>'+
+   '<section class="update-history"><h3>Histórico de atualizações</h3>'+history.map(entry=>
+    '<details data-version="'+esc(entry.version)+'"><summary><strong>Versão '+esc(entry.version)+'</strong><time datetime="'+esc(entry.date)+'">'+esc(entry.date.split('-').reverse().join('/'))+'</time></summary>'+
+    '<ul>'+entry.notes.map(line=>'<li>'+esc(line)+'</li>').join('')+'</ul></details>').join('')+'</section>';
  }
+
  fetch('settings/release-history.json').then(response=>response.ok?response.json():[]).then(entries=>{
   if(!history.length)history=entries;
   if(!version)version=entries[0]?.version||'';
@@ -59,16 +81,11 @@
    if(status)status.textContent=updateStatus;
   }).catch(()=>{});
   setTimeout(checkUpdates,1000);
-  setInterval(checkUpdates,120000);
+  setInterval(checkUpdates,10000);
  }
  document.addEventListener('click',event=>{
-  if(event.target.closest('[data-update-check]'))void checkUpdates();
+  if(event.target.closest('[data-update-check]'))void checkUpdates(true);
   if(event.target.closest('[data-update-install]'))void installUpdate();
- });
- document.addEventListener('change',event=>{
-  if(event.target.id!=='tactix-release-history')return;
-  selectedVersion=event.target.value;notifyUpdates();
-  document.getElementById('tactix-release-history')?.focus({preventScroll:true});
  });
  const formatCount=n=>new Intl.NumberFormat('pt-BR').format(n);
  function setPreference(key,value){

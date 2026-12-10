@@ -208,7 +208,8 @@ export function mountReplay(root,{id,map,rounds}){
   '<button type="button" data-action="clear" class="replay-selection" title="Limpar seleção" hidden></button></div></div>'+
   '<div class="replay-feed"></div></section>';
  const canvas=root.querySelector('canvas'),ctx=canvas.getContext('2d');
- const overlay=root.querySelector('.replay-overlay'),slider=root.querySelector('input'),clock=root.querySelector('.replay-clock');
+ const overlay=root.querySelector('.replay-overlay'),slider=root.querySelector('.replay-timeline input'),clock=root.querySelector('.replay-clock');
+ const ink=annotationTools(canvas,root.querySelector('.replay-map'),draw);
  const roster=root.querySelector('.replay-roster'),equipment=root.querySelector('.replay-equipment'),feed=root.querySelector('.replay-feed');
  const play=root.querySelector('[data-action=play]'),floorButton=root.querySelector('[data-action=floor]'),fit=root.querySelector('[data-action=fit]');
  const previous=root.querySelector('[data-action=prev]'),nextRound=root.querySelector('[data-action=next]');
@@ -237,6 +238,8 @@ export function mountReplay(root,{id,map,rounds}){
 
  function setPlaying(value){
   playing=value&&Boolean(round);
+  ink.enabled(Boolean(round)&&!playing);
+  if(playing)draw();
   play.innerHTML=glyph(playing?'pause':'play');
   play.setAttribute('aria-label',playing?'Pausar':'Reproduzir');
   play.title=play.getAttribute('aria-label')+' (Espaço)';
@@ -301,6 +304,7 @@ export function mountReplay(root,{id,map,rounds}){
    }
    showEvents();
    overlay.hidden=true;slider.max=round.duration;slider.disabled=false;play.disabled=false;
+   ink.enabled(true);
    seek(0);
   }catch(error){
    if(token===request&&!disposed)overlay.textContent=error.message;
@@ -520,6 +524,7 @@ export function mountReplay(root,{id,map,rounds}){
    ctx.strokeText(name,left,base);ctx.fillText(name,left,base);
    occupied.push([left,base,w]);
   }
+  if(!playing)ink.paint(ctx,left,top,scale);
   const paintTick=Math.round(tick);
   slider.value=paintTick;slider.setAttribute('aria-valuetext',time(tick/round.tickRate));
   slider.style.setProperty('--progress',100*tick/Math.max(round.duration,1)+'%');
@@ -539,7 +544,7 @@ export function mountReplay(root,{id,map,rounds}){
   last=now;frameId=requestAnimationFrame(animate);
  }
  slider.oninput=()=>seek(Number(slider.value));
- root.querySelector('select').onchange=event=>{speed=Number(event.target.value)};
+ root.querySelector('.replay-speed select').onchange=event=>{speed=Number(event.target.value)};
  root.onclick=event=>{
   const button=event.target.closest('button');
   if(!button)return;
@@ -560,7 +565,7 @@ export function mountReplay(root,{id,map,rounds}){
    case 'forward':if(round)seek(tick+5*round.tickRate);break;
    case 'clear':selectPlayer(null);break;
    case 'fit':zoom=1;offset=[0,0];fit.textContent='100%';draw();break;
-   case 'floor':lowerFloor=!lowerFloor;floorButton.textContent=lowerFloor?'Inferior':'Superior';draw();break;
+   case 'floor':ink.reset();lowerFloor=!lowerFloor;floorButton.textContent=lowerFloor?'Inferior':'Superior';draw();break;
   }
  };
  canvas.onwheel=event=>{
@@ -569,10 +574,15 @@ export function mountReplay(root,{id,map,rounds}){
   if(zoom===1)offset=[0,0];
   fit.textContent=Math.round(zoom*100)+'%';draw();
  };
- canvas.onpointerdown=event=>{if(event.button===0){drag=[event.clientX,event.clientY,...offset];canvas.setPointerCapture(event.pointerId)}};
- canvas.onpointermove=event=>{if(drag&&zoom>1){offset=[drag[2]+event.clientX-drag[0],drag[3]+event.clientY-drag[1]];draw()}};
+ canvas.onpointerdown=event=>{
+  if(event.button!==0&&event.button!==1)return;
+  if(event.button===1)event.preventDefault();
+  drag=[event.clientX,event.clientY,...offset];
+  if(!ink.start(event))canvas.setPointerCapture(event.pointerId);
+ };
+ canvas.onpointermove=event=>{if(!ink.move(event)&&drag&&zoom>1){offset=[drag[2]+event.clientX-drag[0],drag[3]+event.clientY-drag[1]];draw()}};
  canvas.onpointerup=event=>{
-  if(drag&&Math.hypot(event.clientX-drag[0],event.clientY-drag[1])<5){
+  if(!ink.stop(event)&&event.button===0&&drag&&Math.hypot(event.clientX-drag[0],event.clientY-drag[1])<5){
    const bounds=canvas.getBoundingClientRect(),x=event.clientX-bounds.left,y=event.clientY-bounds.top;
    const hit=targets.reduce((nearest,p)=>{
     const distance=Math.hypot(p.x-x,p.y-y);
@@ -582,8 +592,9 @@ export function mountReplay(root,{id,map,rounds}){
   }
   drag=null;
  };
- canvas.onlostpointercapture=()=>{drag=null};
+ canvas.onlostpointercapture=event=>{drag=null;ink.stop(event,true)};
  root.onkeydown=event=>{
+  if(ink.keydown(event))return;
   if(!round||event.target.matches('select,input')||event.altKey||event.ctrlKey||event.metaKey)return;
   if(event.key===' '&&event.target.matches('button'))return;
   const action={' ':'play',ArrowLeft:'back',ArrowRight:'forward','[':'prev',']':'next'}[event.key];
@@ -594,4 +605,5 @@ export function mountReplay(root,{id,map,rounds}){
  return ()=>{disposed=true;resize.disconnect();cancelAnimationFrame(frameId)};
 }
 import {demoFetch} from './transport.js';
+import {annotationTools} from './annotations.js';
 

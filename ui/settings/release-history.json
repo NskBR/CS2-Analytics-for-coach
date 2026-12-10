@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.0.2",
+    "date": "2026-12-10",
+    "notes": [
+      "Desenhe no radar do Replay 2D ao pausar, com controles de forma, cor e espessura. As anotações somem ao retomar a reprodução.",
+      "O corretor reconhece círculos, retângulos, triângulos, outros polígonos e X em dois traços. Os atalhos, incluindo Ctrl+Z, aparecem abaixo dos controles.",
+      "O Dashboard ganhou atalhos para adicionar demos e abrir o Replay 2D, além de controles de fonte em posições fixas.",
+      "A aba Jogadores permite importar perfis da FACEIT e acessar jogadores capturados pela extensão Rushfy.",
+      "Os avisos aparecem sobre a interface sem deslocar o conteúdo. A aba Atualização exibe a versão atual acima do histórico e consulta novas releases a cada 10 segundos."
+    ]
+  },
+  {
     "version": "1.0.1",
     "date": "2026-12-10",
     "notes": [

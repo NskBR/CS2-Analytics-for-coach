@@ -433,4 +433,70 @@ html[data-update-available] #bell::after{content:"";position:absolute;top:3px;ri
 .update-history time{color:#aab9c9;font-size:11px}
 .update-history ul{margin:8px 0 0;padding-left:19px;line-height:1.55}
 @media(max-width:780px){main[data-page="Dashboard"]:not([data-faceit-source]) .toolbar{grid-template-columns:minmax(0,1fr)}}
+
+/* Work controls use dedicated slots so changing data sources does not move them. */
+main[data-page="Dashboard"] .dashboard-actions{display:grid;grid-template-columns:150px 186px auto;gap:6px}
+.dashboard-actions[hidden],.work-action[hidden]{display:none!important}
+#dashboard-source-control{display:block}
+#dashboard-source-control label,#rushfy-profile-control label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#dashboard-source-control .menu-shell,#dashboard-source-control .menu-trigger,#rushfy-profile-control .menu-shell,#rushfy-profile-control .menu-trigger{width:100%;min-width:0}
+#dashboard-source-control{grid-column:1}
+#rushfy-profile-control,#faceit-pick{grid-column:2;grid-row:1;width:100%;min-width:0}
+.dashboard-demo-actions{display:flex;grid-column:3;grid-row:1;align-items:center;gap:6px}
+.work-action,main[data-page="Dashboard"] #faceit-pick{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;
+ padding:0 12px;border:1px solid #454b55;border-radius:7px;background:#252a31;color:#e5ecf6;
+ font-size:12px;font-weight:650;white-space:nowrap;cursor:pointer
+}
+.work-action:hover,main[data-page="Dashboard"] #faceit-pick:hover{background:#343d49;border-color:#66778d;color:#fff}
+.work-action:disabled{opacity:.57;cursor:default}
+.work-action:focus-within{outline:2px solid #a8caee;outline-offset:2px}
+.work-action svg{width:16px;height:16px}
+.import-demo{position:relative}
+.import-demo input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#dashboard-replay,#add-player,[data-update-install]{background:#17313c;color:#baeafa;border-color:#306074}
+main[data-page="Dashboard"] .filters{display:grid;grid-template-columns:132px 164px 120px}
+main[data-demo-dashboard] .filters,main[data-faceit-source] .filters{display:none}
+main[data-page="Dashboard"] .filters .menu-trigger{min-width:0;width:100%}
+main[data-page="Dashboard"] .filters .menu-value,#rushfy-profile-control .menu-value{overflow:hidden;text-overflow:ellipsis}
+main[data-page="Jogadores"] .toolbar,.player-enrollment .faceit-kind{display:none}
+.player-import{display:flex;gap:9px;flex-wrap:wrap}
+#status{position:fixed;inset:auto 20px 20px auto;z-index:1100;margin:0;max-width:min(420px,calc(100vw - 36px));border:1px solid #495969;border-radius:8px;padding:11px 15px;background:#242e39;color:#edf4fc;box-shadow:0 9px 24px #0006;pointer-events:none;opacity:0;transition:opacity .15s}
+#status.status-visible{opacity:1}
+.update-current{padding:13px 14px;background:#222831;border-radius:8px}
+.update-history details{border-bottom:1px solid #3c444f}
+.update-history summary{display:flex;align-items:center;gap:14px;cursor:pointer;padding:12px 8px;list-style:none}
+.update-history summary:hover{background:#ffffff08}
+.update-history summary::after{content:'›';font-size:18px;color:#c3def8;margin-left:4px}
+.update-history details[open] summary::after{transform:rotate(90deg)}
+.update-history time{margin-left:auto}
+.update-history details ul{margin:0 8px 12px}
+.replay-ink{position:absolute;inset:44px auto 8px 9px;z-index:2;color:#edf3fa;pointer-events:none}
+.replay-ink :is(button,fieldset){pointer-events:auto}
+.replay-ink button{background:#202b39;border-color:#485b72;font-size:12px}
+.replay-ink button:hover{background:#384d63}
+.replay-ink button:disabled{opacity:.5;cursor:default}
+.replay-ink fieldset{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:156px;max-height:calc(100% - 66px);overflow:auto;margin:5px 0 0;padding:8px;background:#161f2bec;border:1px solid #3d5066;border-radius:8px;font-size:11px}
+.ink-shortcuts{margin:7px 0 0;padding:0 0 0 2px;list-style:none;color:#b6c6d8;font-size:10px;line-height:1.45}
+.ink-shortcuts kbd{font:inherit;font-weight:700;color:#edf3fa}
+.replay-ink fieldset label{grid-column:1/-1}
+.replay-ink fieldset button{padding:6px 4px}
+.replay-ink label{display:grid;gap:2px}
+.replay-ink label.ink-auto{display:flex;align-items:center}
+.replay-ink select,.replay-ink input{padding:4px;background:#253346}
+.replay-ink input[type=color]{height:27px;width:100%}
+.replay-ink .ink-auto input{margin:0 4px 0 0}
+.replay-map canvas.ink-mode{cursor:crosshair}
+@media(min-width:851px) and (min-height:650px){
+ main:has(#demo-replay),main:has(#demo-replay) #screen,#demo-test:has(#demo-replay){display:flex;flex-direction:column}
+ main:has(#demo-replay) #screen,#demo-test:has(#demo-replay),#demo-replay{flex:1;min-height:0}
+ #demo-replay{height:auto;grid-template-rows:minmax(230px,1fr) auto}
+ #demo-replay .replay-map{min-height:0}
+}
+@media(max-width:850px){main[data-page="Dashboard"] .dashboard-actions{grid-template-columns:132px 152px auto}}
+@media(max-width:690px){
+ main[data-page="Dashboard"] .title-row{flex-wrap:wrap}
+ main[data-page="Dashboard"] .dashboard-actions{width:100%;grid-template-columns:minmax(110px,132px) minmax(130px,152px)}
+ .dashboard-demo-actions{grid-column:1/-1;grid-row:2}
+}
 @media(max-width:520px){.dashboard-match-card{flex-wrap:wrap;min-height:92px}.dashboard-match-score{flex-basis:100%;justify-content:start}.dashboard-match-score strong{font-size:19px}}
