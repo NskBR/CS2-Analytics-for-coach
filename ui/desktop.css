@@ -328,14 +328,14 @@ main[data-page="Dashboard"] #dashboard-source-control [data-control="dashboard-s
 .replay-scrub{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px}
 .replay-clock{font-size:11px;color:#c7d7e9;font-variant-numeric:tabular-nums;white-space:nowrap}
 .replay-timeline{display:grid;gap:1px;min-width:0;padding:0 5px}
-.replay-timeline input{appearance:none;width:100%;height:15px;margin:0;padding:0;background:transparent;border:0;cursor:pointer}
-.replay-timeline input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,#9fc8f6 var(--progress,0%),#3c4a5d var(--progress,0%))}
-.replay-timeline input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-3.5px;border-radius:50%;background:#cae2fc}
-.replay-marks{height:16px;position:relative;margin:0 6px}
-.replay-mark{position:absolute;transform:translateX(-50%);display:grid;place-items:center;width:17px;height:16px;padding:0;border:0;border-radius:3px;background:transparent;color:#ffca8e}
+.replay-timeline input{appearance:none;width:100%;height:22px;margin:0;padding:0;background:transparent;border:0;cursor:pointer}
+.replay-timeline input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(to right,#ffc873 var(--progress,0%),#394558 var(--progress,0%))}
+.replay-timeline input::-webkit-slider-thumb{appearance:none;width:18px;height:18px;margin-top:-4px;border:2px solid #141a23;border-radius:50%;background:#ffc873}
+.replay-marks{height:20px;position:relative;margin:0 9px}
+.replay-mark{position:absolute;transform:translateX(-50%);display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;border-radius:3px;background:transparent;color:#ffca8e}
 .replay-mark svg{width:15px;height:15px}
 .replay-mark-skull{color:#e9eef7}
-.replay-mark-death{color:#f08791}
+.replay-mark-death{color:#f08791;z-index:1}
 .replay-mark:hover,.replay-mark:focus-visible{background:#44526a;color:#fff;z-index:1}
 .replay-rounds{position:relative;display:flex;gap:4px;overflow:auto;padding:2px}
 .replay-rounds button{flex:1 0 42px;display:grid;grid-template-columns:auto auto;align-items:center;gap:3px;justify-content:space-around;padding:5px 4px;min-height:32px;font-size:12px;background:color-mix(in srgb,var(--round-color) 16%,#202b39);border:1px solid transparent;color:var(--round-color);font-variant-numeric:tabular-nums}

@@ -495,6 +495,7 @@ export function mountReplay(root,{id,map,rounds}){
    circle(x,y,8,'#332019','#ffab58');ctx.fillStyle='#ffe2b9';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText('C4',x,y+3);ctx.textAlign='left';
   }
   targets=[];
+  const labels=[];
   for(const p of shown){
    if(!p[7]||!visible(p[5]))continue;
    const [x,y]=position(p[3],p[4]),angle=p[6]*Math.PI/180,color=colors[p[2]];
@@ -504,8 +505,20 @@ export function mountReplay(root,{id,map,rounds}){
    if(flash)paintBlindIndicator(ctx,x,y,tick,round.tickRate,flash,reducedMotion.matches);
    circle(x,y,6,color,'#10151d');
    ctx.strokeStyle=color;ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+11*Math.cos(angle),y-11*Math.sin(angle));ctx.stroke();
-   ctx.font='600 11px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#10151d';ctx.fillStyle='#f3f7fb';
-   ctx.strokeText(p[1],x+9,y-7);ctx.fillText(p[1],x+9,y-7);
+   labels.push({id:p[0],name:p[1],x,y});
+  }
+  ctx.font='600 11px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#10151d';ctx.fillStyle='#f3f7fb';
+  const occupied=[];
+  labels.sort((a,b)=>Number(b.id===selected)-Number(a.id===selected));
+  for(const {name,x,y} of labels){
+   const w=ctx.measureText(name).width;
+   const slots=[[x+9,y-7],[x-w-9,y-7],[x+9,y+16],[x-w-9,y+16],[x-w/2,y-16],[x-w/2,y+25]];
+   const slot=slots.find(([left,base])=>left>=2&&left+w<=canvas.clientWidth-2&&base>=12&&base<=canvas.clientHeight-2&&
+    !occupied.some(([l,b,width])=>left<l+width+3&&left+w+3>l&&Math.abs(base-b)<13));
+   if(!slot)continue;
+   const [left,base]=slot;
+   ctx.strokeText(name,left,base);ctx.fillText(name,left,base);
+   occupied.push([left,base,w]);
   }
   const paintTick=Math.round(tick);
   slider.value=paintTick;slider.setAttribute('aria-valuetext',time(tick/round.tickRate));

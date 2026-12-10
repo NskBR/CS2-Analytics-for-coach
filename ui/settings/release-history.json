@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.1",
+    "date": "2026-12-10",
+    "notes": [
+      "Corrige a renderização dos gráficos do Dashboard e do dano por round nas demos na versão instalada.",
+      "Restaura as cores das rodadas, as barras de vida e o posicionamento dos eventos no Replay 2D.",
+      "Melhora a leitura da barra de progresso e dos nomes no radar."
+    ]
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-10",
     "notes": [
